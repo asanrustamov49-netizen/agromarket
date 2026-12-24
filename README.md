@@ -24,7 +24,7 @@ AgroMarket — Full-Stack multi-vendor marketplace для Кыргызской �
 Один checkout может включать товары нескольких продавцов. Общий `Order` разделяется на `SellerOrder` для каждого продавца.
 
 ## Технологический стек
-Это целевой стек. shadcn/ui, драйвер БД, аутентификация и тесты ещё не подключены.
+Это целевой стек. shadcn/ui, драйвер БД и аутентификация ещё не подключены.
 
 | Уровень | Технология |
 |---|---|
@@ -85,9 +85,8 @@ npm run dev
 | `npm run dev` | Локальная разработка |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Генерация типов маршрутов и проверка TypeScript |
+| `npm test` | Unit-тесты (Vitest) |
 | `npm run build` | Production-сборка |
-
-Команды `test` пока нет: инструмент тестирования не выбран.
 
 ## Environment variables
 `.env.example` содержит только безопасные placeholders. Сейчас в нём одна переменная — `DATABASE_URL`. Позже добавятся auth/session secrets, public app URL, object storage и email/SMS provider: каждая переменная — вместе с кодом, который её читает.

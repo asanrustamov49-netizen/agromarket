@@ -327,8 +327,8 @@ Next.js App Router, React, TypeScript, SCSS Modules, Tailwind CSS, shadcn/ui, Ax
 
 **Состояние репозитория на 24.12.2026:**
 - установлены Next.js 16.5.3, React 19.3.1, Tailwind 4, Sass, Axios, TanStack Query, React Hook Form, Zod;
-- готовы главная страница-заглушка, страница 404 и цветовые токены в `globals.css`;
-- ещё не подключены shadcn/ui, драйвер БД, аутентификация, инструмент миграций и тесты;
+- готовы главная страница-заглушка, страница 404, цветовые токены в `globals.css`, unit-тесты на Vitest и проверки на GitHub;
+- ещё не подключены shadcn/ui, драйвер БД, аутентификация и инструмент миграций;
 - включены `cacheComponents` и `partialPrefetching`: данные по умолчанию динамические, кеширование задаётся явно через `use cache`, нужен Node.js runtime.
 
 **[П] Следствия:**
