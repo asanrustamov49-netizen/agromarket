@@ -27,15 +27,26 @@ function contrast(first: string, second: string): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
+const WCAG_AA_CONTROL = 3;
+
 test.each([
   ["foreground", "background"],
   ["muted", "background"],
   ["primary", "background"],
+  ["danger", "background"],
+  ["background", "primary"],
   ["foreground", "surface"],
   ["muted", "surface"],
-  ["primary", "surface"],
+  ["muted", "tint"],
+  ["primary-deep", "tint"],
 ])("текст %s читается на фоне %s", (text, background) => {
   expect(contrast(token(text), token(background))).toBeGreaterThanOrEqual(
     WCAG_AA_TEXT,
   );
+});
+
+test("граница поля ввода заметна на фоне страницы", () => {
+  expect(
+    contrast(token("border-strong"), token("background")),
+  ).toBeGreaterThanOrEqual(WCAG_AA_CONTROL);
 });

@@ -1,33 +1,83 @@
 @import "tailwindcss";
 
+/* Палитра утверждена в ТЗ, раздел 8. Контраст проверяет tests/unit/styles. */
 :root {
   color-scheme: light;
 
-  --background: #f7f8f4;
-  --surface: #ffffff;
-  --foreground: #202820;
-  --muted: #5f695f;
-  --primary: #2f6b45;
-  --primary-deep: #204a32;
-  --accent: #8bbf62;
-  --border: #e5eae2;
+  --background: #ffffff;
+  --surface: #f1f4f0;
+  --tint: #e6f1e4;
+  --foreground: #18261d;
+  --muted: #566359;
+  --primary: #1f5f3b;
+  --primary-deep: #174a2d;
+  --danger: #b8321f;
+  --border: #e2e7e1;
+  --border-strong: #76837a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-tint: var(--tint);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-primary: var(--primary);
   --color-primary-deep: var(--primary-deep);
-  --color-accent: var(--accent);
+  --color-danger: var(--danger);
   --color-border: var(--border);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-border-strong: var(--border-strong);
+
+  --font-sans: var(--font-geologica), Arial, sans-serif;
+
+  --radius-control: 0.875rem;
+  --radius-photo: 1.25rem;
+  --radius-cover: 2.25rem;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 1.0625rem;
+    font-weight: 350;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+@utility page-width {
+  width: 100%;
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding-inline: 1.125rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

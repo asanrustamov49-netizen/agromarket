@@ -78,7 +78,7 @@ npm install
 cp .env.example .env.local
 npm run dev
 ```
-Открой `http://localhost:3000`. Страницы пока не обращаются к БД; для миграций и тестов заполни `.env.local` и `.env.test.local`. Не коммить секреты.
+Открой `http://localhost:3000`. Страницы пока не обращаются к БД; для миграций и тестов заполни `.env.local` и `.env.test.local`. Не коммить секреты. Витрина готовых компонентов — `http://localhost:3000/design`, только при `npm run dev`.
 
 | Команда | Назначение |
 |---|---|
