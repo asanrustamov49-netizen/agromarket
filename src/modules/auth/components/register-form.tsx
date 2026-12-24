@@ -24,9 +24,10 @@ export function RegisterForm() {
     <AuthForm
       submitLabel="Создать аккаунт"
       pendingLabel="Создаём…"
-      onSubmit={async ({ name, email, password }) => {
+      onSubmit={async ({ email, password }) => {
         const { error } = await authClient.signUp.email({
-          name,
+          // Имя можно указать позже в профиле.
+          name: "",
           email,
           password,
         });
@@ -34,16 +35,8 @@ export function RegisterForm() {
         return error;
       }}
     >
-      {({ name, email }) => (
+      {({ email }) => (
         <>
-          <TextField
-            label="Имя"
-            name="name"
-            autoComplete="name"
-            maxLength={100}
-            defaultValue={name}
-            required
-          />
           <TextField
             label="Email"
             name="email"

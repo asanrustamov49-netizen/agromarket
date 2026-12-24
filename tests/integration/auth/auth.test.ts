@@ -99,7 +99,7 @@ async function signInWithGoogle(): Promise<Response> {
       name: "Гульнара",
     }),
   ).toString("base64url");
-  const google = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+  vi.mocked(fetch).mockResolvedValueOnce(
     Response.json({
       access_token: "token",
       token_type: "Bearer",
@@ -108,13 +108,11 @@ async function signInWithGoogle(): Promise<Response> {
     }),
   );
 
-  const callback = await call(
+  return call(
     `/callback/google?code=test&state=${state}`,
     undefined,
     cookiesOf(start),
   );
-  google.mockRestore();
-  return callback;
 }
 
 beforeAll(() => {
@@ -122,6 +120,8 @@ beforeAll(() => {
   vi.stubEnv("BETTER_AUTH_SECRET", randomBytes(32).toString("hex"));
   vi.stubEnv("GOOGLE_CLIENT_ID", "test-client");
   vi.stubEnv("GOOGLE_CLIENT_SECRET", "test-secret");
+  // На весь файл: ни один тест не должен дойти до настоящего Google.
+  vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Сеть закрыта"));
 });
 
 beforeEach(() => {

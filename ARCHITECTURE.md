@@ -49,7 +49,7 @@ AgroMarket/
 - `lib`: техническая инфраструктура, не бизнес-свалка.
 - `config`: конфигурация; `styles`: глобальные tokens; `db`: migrations и seeds.
 
-Модули: `auth` — вход и сессии; `users` — пользователи, профили и адреса; `sellers` — магазин и заявки; `catalog` — публичная выдача; `products` — товар, цена, остатки; `categories`; `cart`; `favorites`; `orders` — оформление заказа (checkout), Order/SellerOrder/OrderItem и их статусы; `delivery`; `reviews` при утверждении; `notifications`; `admin`.
+Модули: `auth` — вход и сессии; `users` — пользователи, профили и адреса; `sellers` — магазин (открывается без одобрения); `catalog` — публичная выдача; `products` — товар, цена, остатки; `categories`; `cart`; `favorites`; `orders` — оформление заказа (checkout), Order/SellerOrder/OrderItem и их статусы; `delivery`; `reviews` при утверждении; `notifications`; `admin`.
 
 Внутренние папки (`components`, `schemas`, `services`, `repositories`, `types`) добавлять по необходимости, не механически.
 
@@ -112,7 +112,7 @@ Route handlers при необходимости используют `/api/v1`.
 ## 10. Auth и security
 Безопасное password hashing и session strategy. Проверка роли и ownership на сервере. Запрет self-assignment привилегированных ролей. Тесты IDOR. `proxy.ts` (прежнее название — middleware) не может быть единственным местом проверки: доступ проверяет каждая защищённая операция. Секреты не попадают в client bundle и логи.
 
-Способ входа утверждён (D-01 в ТЗ): Google — основной, email и пароль — запасной. Оба способа ведут к одному `User` и одному типу сессии; способы входа хранятся отдельно от профиля, чтобы позже добавить SMS без переделки пользователей. Аккаунт Google определяется по `sub`. Модуль `auth` владеет входом и сессиями, телефон хранит `users`. Библиотека входа — Better Auth (D-25). Её таблицы создают наши миграции, а не её CLI. Роль в `users` — `customer` или `admin`; продавец определяется одобренным профилем продавца, потому что тот же аккаунт и покупает (D-02).
+Способ входа утверждён (D-01 в ТЗ): Google — основной, email и пароль — запасной. Оба способа ведут к одному `User` и одному типу сессии; способы входа хранятся отдельно от профиля, чтобы позже добавить SMS без переделки пользователей. Аккаунт Google определяется по `sub`. Модуль `auth` владеет входом и сессиями, телефон хранит `users`. Библиотека входа — Better Auth (D-25). Её таблицы создают наши миграции, а не её CLI. Роль в `users` — `customer` или `admin`; продавец определяется наличием магазина в `sellers`, потому что тот же аккаунт и покупает (D-02).
 
 ## 11. Uploads
 Проверять формат, размер, количество и права доступа. Для production uploads выбрать object storage; не считать `public/` надёжным хранилищем пользовательских загрузок. До выбора storage использовать согласованные demo assets.
@@ -120,7 +120,7 @@ Route handlers при необходимости используют `/api/v1`.
 ## 12. Testing
 Unit-тесты работают на Vitest, лежат в `tests/unit` и повторяют структуру `src`. Integration лежат в `tests/integration`, работают с настоящей PostgreSQL и сами применяют миграции: локально — к ветке Neon `test`, на GitHub — к пустой базе в контейнере. E2E — с первым пользовательским сценарием. На GitHub все проверки запускает `.github/workflows/ci.yml`.
 
-Unit — бизнес-правила и чистые функции. Integration — SQL, transactions, auth boundaries. E2E — регистрация, seller approval, товар, checkout, multi-vendor order, изоляция продавцов и admin moderation.
+Unit — бизнес-правила и чистые функции. Integration — SQL, transactions, auth boundaries. E2E — регистрация, открытие магазина, товар, checkout, multi-vendor order, изоляция продавцов и автоматическая проверка товаров.
 
 Критерии приёмки с номерами — в ТЗ, раздел 11. Обязательные сценарии: seller A не редактирует seller B product; seller A не читает seller B order; customer A не читает customer B order; concurrent purchase не создаёт отрицательный stock; checkout нескольких продавцов создаёт корректные дочерние заказы; rollback не оставляет частичные данные.
 

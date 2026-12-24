@@ -1,15 +1,47 @@
 import Image from "next/image";
-
-// Уменьшенная копия: оригинал весит 3 МБ и не успевает загрузиться на сервер.
-const coverUrl =
-  "https://images.unsplash.com/photo-1632776350300-11016768b521?w=1600&q=65&fm=jpg";
+import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { buttonStyles } from "@/components/ui/button";
+import {
+  CategoryLinks,
+  CategoryLinksSkeleton,
+} from "@/modules/catalog/components/category-links";
+import { ProductGridSkeleton } from "@/modules/catalog/components/product-grid";
+import { ProductList } from "@/modules/catalog/components/product-list";
+import { listProducts } from "@/modules/catalog/server/listing";
+import { listOpenCategories } from "@/modules/categories/server/categories";
 
 export default function HomePage() {
   return (
+    <>
+      <Hero />
+      <section className="page-width pt-11 md:pt-20">
+        <h2 className="mb-5 text-2xl md:mb-8 md:text-4xl">Что вы ищете?</h2>
+        <Suspense fallback={<CategoryLinksSkeleton />}>
+          <Categories />
+        </Suspense>
+      </section>
+      <Suspense
+        fallback={
+          <div className="page-width pt-14 md:pt-24">
+            <ProductGridSkeleton />
+          </div>
+        }
+      >
+        <FreshProducts />
+      </Suspense>
+      <SellInvitation />
+    </>
+  );
+}
+
+function Hero() {
+  return (
     <section className="relative">
-      <div className="relative h-64 bg-surface md:h-[min(36rem,72vh)]">
+      <div className="relative h-64 bg-surface md:h-[min(38rem,74vh)]">
         <Image
-          src={coverUrl}
+          src="/images/covers/market.jpg"
           alt="Прилавок с деревянными ящиками: зелень, морковь, свёкла, редис и капуста"
           fill
           preload
@@ -24,9 +56,63 @@ export default function HomePage() {
         <p className="mt-3 max-w-md text-muted md:text-xl">
           Фермеры Кыргызстана и покупатели на одной площадке.
         </p>
-        <p className="mt-5 inline-block rounded-control bg-tint px-4 py-2.5 font-medium text-primary-deep">
-          Площадка в разработке
-        </p>
+        <Link href="/catalog" className={`mt-6 ${buttonStyles()}`}>
+          Смотреть продукты
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+async function Categories() {
+  await connection();
+  return <CategoryLinks categories={await listOpenCategories()} />;
+}
+
+async function FreshProducts() {
+  await connection();
+  const products = await listProducts({ limit: 8 });
+  if (products.length === 0) return null;
+
+  return (
+    <section className="page-width pt-14 md:pt-24">
+      <div className="mb-5 flex items-baseline justify-between gap-4 md:mb-8">
+        <h2 className="text-2xl md:text-4xl">Недавно добавили</h2>
+        <Link
+          href="/catalog"
+          className="flex min-h-11 shrink-0 items-center font-medium text-primary underline-offset-4 hover:underline"
+        >
+          Все продукты
+        </Link>
+      </div>
+      <ProductList products={products} />
+    </section>
+  );
+}
+
+function SellInvitation() {
+  return (
+    <section className="page-width pt-14 md:pt-24">
+      <div className="relative overflow-hidden rounded-photo md:rounded-cover md:rounded-br-none">
+        <div className="relative h-52 bg-surface md:h-112">
+          <Image
+            src="/images/covers/valley.jpg"
+            alt="Горная долина с рекой"
+            fill
+            sizes="(min-width: 1240px) 1176px, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="bg-tint p-6 md:absolute md:-right-px md:-bottom-px md:max-w-lg md:rounded-tl-cover md:bg-background md:p-0 md:pt-10 md:pl-12">
+          <h2 className="text-2xl md:text-4xl">Выращиваете сами?</h2>
+          <p className="mt-3 mb-6 text-muted md:text-xl">
+            Откройте магазин за минуту. Чтобы продать товар, нужны фото, цена и
+            количество.
+          </p>
+          <Link href="/seller" className={buttonStyles()}>
+            Начать продавать
+          </Link>
+        </div>
       </div>
     </section>
   );

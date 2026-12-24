@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AuthScreen, authLinkStyles } from "@/modules/auth/components/auth-screen";
-import { GoogleButton } from "@/modules/auth/components/google-button";
+import { GoogleSignIn } from "@/modules/auth/components/google-sign-in";
 import { LoginForm } from "@/modules/auth/components/login-form";
 import { returnErrorMessage } from "@/modules/auth/error-messages";
-import { isGoogleEnabled } from "@/modules/auth/server/google";
 
 export const metadata: Metadata = { title: "Вход" };
 
@@ -15,12 +14,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
       <Suspense>
         <LoginNotice searchParams={searchParams} />
       </Suspense>
-      {isGoogleEnabled() && (
-        <>
-          <GoogleButton />
-          <p className="text-center text-muted">или по email</p>
-        </>
-      )}
+      <GoogleSignIn />
       <LoginForm />
       <div className="flex flex-col items-start">
         <Link href="/register" className={authLinkStyles}>

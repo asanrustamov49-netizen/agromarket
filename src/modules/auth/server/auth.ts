@@ -160,7 +160,7 @@ function createAuth() {
             data: {
               ...user,
               name:
-                user.name.trim().slice(0, MAX_NAME_LENGTH) || "Без имени",
+                user.name.trim().slice(0, MAX_NAME_LENGTH) || "Покупатель",
             },
           }),
         },

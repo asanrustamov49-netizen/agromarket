@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
+import { buttonStyles } from "@/components/ui/button";
 import { SignOutButton } from "@/modules/auth/components/sign-out-button";
 import { requireUser } from "@/modules/auth/server/current-user";
+import { AddressList } from "@/modules/users/components/address-list";
+import { ProfileForm } from "@/modules/users/components/profile-form";
+import { formatPhone } from "@/modules/users/phone";
+import { listAddresses } from "@/modules/users/server/addresses";
+import { getPhone } from "@/modules/users/server/profile";
 
 export const metadata: Metadata = { title: "Профиль" };
 
@@ -19,17 +26,37 @@ export default function AccountPage() {
 }
 
 async function AccountDetails() {
-  const { name, email } = await requireUser();
+  const { id, name, email } = await requireUser();
+  const [phone, addresses] = await Promise.all([
+    getPhone(id),
+    listAddresses(id),
+  ]);
 
   return (
-    <div className="mt-7 flex max-w-xl flex-col gap-7">
-      <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
-        <dt className="text-muted">Имя</dt>
-        <dd className="font-medium wrap-anywhere">{name}</dd>
-        <dt className="text-muted">Email</dt>
-        <dd className="font-medium wrap-anywhere">{email}</dd>
-      </dl>
-      <SignOutButton />
-    </div>
+    <>
+      <div className="mt-8 grid gap-12 md:mt-10 md:grid-cols-2 md:gap-20">
+        <section>
+          <h2 className="mb-5 text-2xl">Личные данные</h2>
+          <ProfileForm
+            name={name}
+            email={email}
+            phone={phone ? formatPhone(phone) : ""}
+          />
+        </section>
+        <section>
+          <h2 className="mb-5 text-2xl">Адреса доставки</h2>
+          <AddressList addresses={addresses} />
+          <Link
+            href="/account/addresses/new"
+            className={`mt-5 ${buttonStyles("soft")}`}
+          >
+            Добавить адрес
+          </Link>
+        </section>
+      </div>
+      <div className="mt-12 border-t border-border pt-6">
+        <SignOutButton />
+      </div>
+    </>
   );
 }

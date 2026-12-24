@@ -112,6 +112,7 @@ export default function DesignPage() {
           <div className="flex flex-wrap gap-3">
             <Button>Основная</Button>
             <Button variant="soft">Дополнительная</Button>
+            <Button variant="outline">С рамкой</Button>
             <Button pending>Сохраняем…</Button>
           </div>
         </section>

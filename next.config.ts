@@ -3,8 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Фото товара до 1,5 МБ (MAX_PHOTO_BYTES) и остальные поля формы.
+    serverActions: { bodySizeLimit: "2mb" },
+  },
   images: {
-    // Временные обложки и образцы. Фото товаров появятся вместе с хранилищем.
+    // Только образцы на странице /design: фото сайта лежат в public/images.
     remotePatterns: [
       {
         protocol: "https",

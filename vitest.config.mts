@@ -28,8 +28,9 @@ export default defineConfig({
           name: "integration",
           include: ["tests/integration/**/*.test.ts"],
           globalSetup: "tests/integration/global-setup.ts",
-          testTimeout: 15_000,
-          hookTimeout: 15_000,
+          // Десятки запросов к удалённой базе, до 350 мс каждый.
+          testTimeout: 45_000,
+          hookTimeout: 45_000,
         },
       },
     ],
