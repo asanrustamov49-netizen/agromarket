@@ -14,11 +14,13 @@
     "test": "vitest run --project unit",
     "test:integration": "node --env-file-if-exists=.env.test.local node_modules/vitest/vitest.mjs run --project integration",
     "db:migrate": "node --env-file=.env.local node_modules/node-pg-migrate/bin/node-pg-migrate.js up -m db/migrations -d DATABASE_URL_UNPOOLED",
-    "db:create": "node node_modules/node-pg-migrate/bin/node-pg-migrate.js create -m db/migrations -j sql --migration-filename-format utc"
+    "db:create": "node node_modules/node-pg-migrate/bin/node-pg-migrate.js create -m db/migrations -j sql --migration-filename-format utc",
+    "admin:grant": "node --env-file=.env.local scripts/grant-admin.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
     "axios": "^1.22.0",
+    "better-auth": "1.7.32",
     "next": "16.5.3",
     "pg": "^8.23.1",
     "react": "19.3.1",

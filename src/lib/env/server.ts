@@ -5,10 +5,28 @@ const serverEnvSchema = z.object({
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
 });
 
-export type ServerEnv = z.infer<typeof serverEnvSchema>;
+const optionalKey = z
+  .string()
+  .optional()
+  .transform((value) => value || undefined);
 
-export function parseServerEnv(source: NodeJS.ProcessEnv): ServerEnv {
-  const result = serverEnvSchema.safeParse(source);
+const authEnvSchema = z
+  .object({
+    BETTER_AUTH_URL: z.url({ protocol: /^https?$/ }),
+    BETTER_AUTH_SECRET: z.string().min(32),
+    GOOGLE_CLIENT_ID: optionalKey,
+    GOOGLE_CLIENT_SECRET: optionalKey,
+  })
+  .refine(
+    (env) => Boolean(env.GOOGLE_CLIENT_ID) === Boolean(env.GOOGLE_CLIENT_SECRET),
+    { path: ["GOOGLE_CLIENT_ID и GOOGLE_CLIENT_SECRET"] },
+  );
+
+export type ServerEnv = z.infer<typeof serverEnvSchema>;
+export type AuthEnv = z.infer<typeof authEnvSchema>;
+
+function parseEnv<Env>(schema: z.ZodType<Env>, source: NodeJS.ProcessEnv): Env {
+  const result = schema.safeParse(source);
 
   if (!result.success) {
     // Только имена: значения переменных могут содержать секреты.
@@ -20,3 +38,9 @@ export function parseServerEnv(source: NodeJS.ProcessEnv): ServerEnv {
 
   return result.data;
 }
+
+export const parseServerEnv = (source: NodeJS.ProcessEnv): ServerEnv =>
+  parseEnv(serverEnvSchema, source);
+
+export const parseAuthEnv = (source: NodeJS.ProcessEnv): AuthEnv =>
+  parseEnv(authEnvSchema, source);

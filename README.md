@@ -78,7 +78,7 @@ npm install
 cp .env.example .env.local
 npm run dev
 ```
-Открой `http://localhost:3000`. Страницы пока не обращаются к БД; для миграций и тестов заполни `.env.local` и `.env.test.local`. Не коммить секреты. Витрина готовых компонентов — `http://localhost:3000/design`, только при `npm run dev`.
+Открой `http://localhost:3000`. Для входа, миграций и тестов заполни `.env.local` и `.env.test.local`. Письма при разработке не отправляются: ссылка печатается в терминале. Не коммить секреты. Витрина готовых компонентов — `http://localhost:3000/design`, только при `npm run dev`.
 
 | Команда | Назначение |
 |---|---|
@@ -88,11 +88,12 @@ npm run dev
 | `npm test` | Unit-тесты (Vitest) |
 | `npm run test:integration` | Тесты с базой из `.env.test.local` |
 | `npm run db:create -- имя` | Создать файл SQL-миграции |
+| `npm run admin:grant -- email` | Назначить администратора в базе из `.env.local` |
 | `npm run db:migrate` | Применить миграции к базе из `.env.local` |
 | `npm run build` | Production-сборка |
 
 ## Environment variables
-`.env.example` содержит только безопасные placeholders. Сейчас в нём две переменные: `DATABASE_URL` для приложения и `DATABASE_URL_UNPOOLED` для миграций. Позже добавятся auth/session secrets, public app URL, object storage и email/SMS provider: каждая переменная — вместе с кодом, который её читает.
+`.env.example` содержит только безопасные placeholders. Сейчас в нём адреса базы (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`), настройки входа (`BETTER_AUTH_*`) и ключи `GOOGLE_*`. Позже добавятся object storage и email/SMS provider: каждая переменная — вместе с кодом, который её читает.
 
 ## Database workflow
 SQL migrations находятся в `db/migrations/`. Миграции последовательные; применённые миграции не переписываются; destructive changes требуют review и согласования; seed data отделены от production data.

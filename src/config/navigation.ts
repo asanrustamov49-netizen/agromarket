@@ -7,4 +7,7 @@ export type NavigationItem = {
 };
 
 /** Сюда попадают только готовые разделы: пункт добавляется вместе со страницей. */
-export const mainNavigation: readonly NavigationItem[] = [];
+export const mainNavigation: readonly NavigationItem[] = [
+  { href: "/", label: "Главная", icon: "home" },
+  { href: "/account", label: "Профиль", icon: "account" },
+];
