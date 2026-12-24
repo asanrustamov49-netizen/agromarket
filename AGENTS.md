@@ -42,4 +42,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Секреты не коммитить и не выводить в логи.
 
 ## Перед завершением
-Запустить `npm run lint`, `npm run typecheck`, `npm test` и `npm run build`. Честно сообщить результат, включая то, что не проверено.
+Запустить `npm run lint`, `npm run typecheck`, `npm test` и `npm run build`; при изменениях БД — ещё `npm run test:integration`. Честно сообщить результат, включая то, что не проверено.

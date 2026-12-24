@@ -76,7 +76,11 @@ Server Components — default. Client Components — только для инт�
 В `next.config.ts` включён `cacheComponents`: данные по умолчанию динамические, кеширование задаётся явно через `use cache`. Цены и остатки при оформлении читать из БД, а не из кеша; персональные данные не помещать в общий кеш.
 
 ## 6. База данных
-Neon PostgreSQL, SQL migrations, параметризованные запросы, FK/constraints, точные numeric money values. Миграции последовательные; применённые не переписывать. Destructive migration — только после согласования и backup plan. Конкретный driver и способ подключения выбрать после проверки Next.js runtime и Neon configuration (D-21 в ТЗ). Обязательное условие — интерактивные транзакции: HTTP-режим драйвера Neon их не поддерживает, а оформление заказа без них не реализовать по схеме из раздела 8.
+Neon PostgreSQL, SQL migrations, параметризованные запросы, FK/constraints, точные numeric money values. Миграции последовательные; применённые не переписывать. Destructive migration — только после согласования и backup plan. Драйвер — `pg` с пулом (D-21 в ТЗ). Приложение подключается через `DATABASE_URL` (пул Neon), миграции — напрямую через `DATABASE_URL_UNPOOLED`.
+
+Доступ к БД — только через `src/lib/db`: `getPool()` для одиночных запросов, `withTransaction()` для связанных изменений. Внутри транзакции все запросы идут через переданный `client`. `NUMERIC` приходит из драйвера строкой: не превращать деньги в `number`.
+
+В БД каждая таблица со столбцом `updated_at` использует общий триггер `set_updated_at()`.
 
 ## 7. Multi-vendor order model
 ```text
@@ -114,7 +118,7 @@ Route handlers при необходимости используют `/api/v1`.
 Проверять формат, размер, количество и права доступа. Для production uploads выбрать object storage; не считать `public/` надёжным хранилищем пользовательских загрузок. До выбора storage использовать согласованные demo assets.
 
 ## 12. Testing
-Unit-тесты работают на Vitest, лежат в `tests/unit` и повторяют структуру `src`. Integration подключаются вместе с БД (шаг 0.3 в `plan.md`), E2E — с первым пользовательским сценарием. На GitHub все проверки запускает `.github/workflows/ci.yml`.
+Unit-тесты работают на Vitest, лежат в `tests/unit` и повторяют структуру `src`. Integration лежат в `tests/integration`, работают с настоящей PostgreSQL и сами применяют миграции: локально — к ветке Neon `test`, на GitHub — к пустой базе в контейнере. E2E — с первым пользовательским сценарием. На GitHub все проверки запускает `.github/workflows/ci.yml`.
 
 Unit — бизнес-правила и чистые функции. Integration — SQL, transactions, auth boundaries. E2E — регистрация, seller approval, товар, checkout, multi-vendor order, изоляция продавцов и admin moderation.
 

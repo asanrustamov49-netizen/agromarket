@@ -24,7 +24,7 @@ AgroMarket — Full-Stack multi-vendor marketplace для Кыргызской �
 Один checkout может включать товары нескольких продавцов. Общий `Order` разделяется на `SellerOrder` для каждого продавца.
 
 ## Технологический стек
-Это целевой стек. shadcn/ui, драйвер БД и аутентификация ещё не подключены.
+Это целевой стек. shadcn/ui и аутентификация ещё не подключены.
 
 | Уровень | Технология |
 |---|---|
@@ -69,7 +69,7 @@ flowchart TD
 8. Модульный монолит вместо микросервисов.
 
 ## Локальный запуск
-Требования: Node.js 20.9 или новее, npm, Git. Neon PostgreSQL понадобится с появлением первой миграции.
+Требования: Node.js 22.9 или новее, npm, Git, база Neon PostgreSQL.
 
 ```bash
 git clone <repository-url>
@@ -78,7 +78,7 @@ npm install
 cp .env.example .env.local
 npm run dev
 ```
-Открой `http://localhost:3000`. Пока код не обращается к БД, `.env.local` можно не заполнять. Не коммить секреты.
+Открой `http://localhost:3000`. Страницы пока не обращаются к БД; для миграций и тестов заполни `.env.local` и `.env.test.local`. Не коммить секреты.
 
 | Команда | Назначение |
 |---|---|
@@ -86,13 +86,16 @@ npm run dev
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Генерация типов маршрутов и проверка TypeScript |
 | `npm test` | Unit-тесты (Vitest) |
+| `npm run test:integration` | Тесты с базой из `.env.test.local` |
+| `npm run db:create -- имя` | Создать файл SQL-миграции |
+| `npm run db:migrate` | Применить миграции к базе из `.env.local` |
 | `npm run build` | Production-сборка |
 
 ## Environment variables
-`.env.example` содержит только безопасные placeholders. Сейчас в нём одна переменная — `DATABASE_URL`. Позже добавятся auth/session secrets, public app URL, object storage и email/SMS provider: каждая переменная — вместе с кодом, который её читает.
+`.env.example` содержит только безопасные placeholders. Сейчас в нём две переменные: `DATABASE_URL` для приложения и `DATABASE_URL_UNPOOLED` для миграций. Позже добавятся auth/session secrets, public app URL, object storage и email/SMS provider: каждая переменная — вместе с кодом, который её читает.
 
 ## Database workflow
-SQL migrations будут находиться в `db/migrations/`; пока их нет. Миграции последовательные; применённые миграции не переписываются; destructive changes требуют review и согласования; seed data отделены от production data.
+SQL migrations находятся в `db/migrations/`. Миграции последовательные; применённые миграции не переписываются; destructive changes требуют review и согласования; seed data отделены от production data.
 
 ## Security and quality
 Проверять TypeScript, доступные lint/test/build scripts, server/client boundaries, authorization/ownership, SQL parameterization, транзакции и итоговый diff. Особенно важны тесты изоляции продавцов, конкурентного обновления остатков и разделения заказов.
