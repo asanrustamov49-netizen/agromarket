@@ -82,6 +82,7 @@ Desktop.ini
 # LOCAL AI CONFIGURATION
 # ==================================================
 .claude/
+.claude-flow/
 CLAUDE.local.md
 
 # ==================================================
