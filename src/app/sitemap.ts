@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: absolute("/") },
     { url: absolute("/catalog") },
+    { url: absolute("/privacy") },
     ...categories.map(({ slug }) => ({
       url: absolute(catalogHref({ category: slug })),
     })),

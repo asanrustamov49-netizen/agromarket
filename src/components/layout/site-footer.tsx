@@ -49,9 +49,15 @@ export function SiteFooter() {
             ))}
           </nav>
         ))}
-        <p className="col-span-full border-t border-border pt-4 text-sm text-muted">
-          Учебный проект: магазины и товары показаны для примера.
-        </p>
+        <div className="col-span-full flex flex-wrap items-center justify-between gap-x-6 border-t border-border pt-2 text-sm text-muted">
+          <p>Учебный проект: магазины и товары показаны для примера.</p>
+          <Link
+            href="/privacy"
+            className="flex min-h-11 items-center transition-colors hover:text-primary"
+          >
+            Конфиденциальность
+          </Link>
+        </div>
       </div>
     </footer>
   );
