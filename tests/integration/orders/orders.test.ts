@@ -370,6 +370,8 @@ test("прочитанное гаснет, а пришедшее позже ос
 
   // Дата из будущего не должна спрятать следующие уведомления.
   await markSeen(buyers[0], new Date("2999-01-01"));
+  // Время уведомлений хранится до миллисекунд: на быстрой базе события совпали бы.
+  await db("SELECT pg_sleep(0.005)");
   await advanceOrder(second, "prepare");
   expect(await countNewNotifications(buyers[0])).toBe(1);
 });
