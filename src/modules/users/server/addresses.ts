@@ -43,7 +43,9 @@ export async function createAddress(
 ): Promise<void> {
   await withTransaction(async (client) => {
     // Блокировка: два одновременных запроса не должны оба стать первыми.
-    await client.query("SELECT 1 FROM users WHERE id = $1 FOR UPDATE", [userId]);
+    await client.query("SELECT 1 FROM users WHERE id = $1 FOR UPDATE", [
+      userId,
+    ]);
     await client.query(
       `INSERT INTO addresses
          (user_id, region_code, locality, street, instructions, is_default)
@@ -69,10 +71,10 @@ export async function updateAddress(
 }
 
 export async function deleteAddress(userId: string, id: string): Promise<void> {
-  await getPool().query("DELETE FROM addresses WHERE user_id = $1 AND id = $2", [
-    userId,
-    id,
-  ]);
+  await getPool().query(
+    "DELETE FROM addresses WHERE user_id = $1 AND id = $2",
+    [userId, id],
+  );
 }
 
 export async function setDefaultAddress(
@@ -80,7 +82,9 @@ export async function setDefaultAddress(
   id: string,
 ): Promise<void> {
   await withTransaction(async (client) => {
-    await client.query("SELECT 1 FROM users WHERE id = $1 FOR UPDATE", [userId]);
+    await client.query("SELECT 1 FROM users WHERE id = $1 FOR UPDATE", [
+      userId,
+    ]);
     await client.query(
       `UPDATE addresses SET is_default = false
        WHERE user_id = $1 AND is_default

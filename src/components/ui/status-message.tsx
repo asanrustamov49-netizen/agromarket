@@ -16,7 +16,7 @@ export function StatusMessage({
   headingLevel: Heading = "h2",
 }: StatusMessageProps) {
   return (
-    <div className="flex max-w-xl flex-col items-start gap-3 py-10">
+    <div className="panel my-6 flex max-w-xl flex-col items-start gap-3 p-6 md:p-8">
       <Heading className="text-3xl">{title}</Heading>
       <p className="mb-3 text-muted">{description}</p>
       {action}

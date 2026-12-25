@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
 import { StatusMessage } from "@/components/ui/status-message";
 
@@ -13,6 +14,9 @@ export default function ErrorPage({ error, retry }: ErrorPageProps) {
 
   return (
     <main className="page-width flex flex-1 flex-col justify-center">
+      <p className="text-3xl">
+        <Logo />
+      </p>
       <StatusMessage
         headingLevel="h1"
         title="Страница не загрузилась"

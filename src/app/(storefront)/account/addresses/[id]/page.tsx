@@ -13,7 +13,7 @@ type Props = PageProps<"/account/addresses/[id]">;
 
 export default function EditAddressPage({ params }: Props) {
   return (
-    <div className="mx-auto w-full max-w-xl px-4.5 pt-6 pb-8 md:pt-14">
+    <div className="mx-auto w-full max-w-xl px-4 pt-6 pb-8 md:pt-14">
       <h1 className="mb-7 text-3xl md:text-5xl">Изменить адрес</h1>
       <Suspense fallback={<p className="text-muted">Загружаем адрес…</p>}>
         <EditAddress params={params} />

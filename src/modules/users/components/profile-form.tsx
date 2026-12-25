@@ -8,10 +8,10 @@ import { saveProfile } from "../actions";
 type ProfileFormProps = { name: string; email: string; phone: string };
 
 export function ProfileForm({ name, email, phone }: ProfileFormProps) {
-  const { onSubmit, pending, saved, errorOf } = useSaveForm(saveProfile);
+  const { formProps, pending, saved, errorOf } = useSaveForm(saveProfile);
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-5">
+    <form {...formProps} className="flex flex-col gap-5">
       <TextField
         label="Имя"
         name="name"

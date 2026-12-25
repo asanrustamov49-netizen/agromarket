@@ -1,4 +1,5 @@
 import "server-only";
+import { attachDatabasePool } from "@vercel/functions";
 import { Pool } from "pg";
 import { parseServerEnv } from "@/lib/env/server";
 
@@ -14,6 +15,9 @@ function createPool(): Pool {
   pool.on("error", (error) => {
     console.error("Обрыв простаивающего подключения к БД:", error.message);
   });
+
+  // На Vercel закрывает простаивающие подключения до остановки функции.
+  attachDatabasePool(pool);
 
   return pool;
 }

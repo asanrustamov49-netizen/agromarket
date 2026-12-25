@@ -5,14 +5,21 @@ import { useEffect, useId, useState, type ChangeEvent } from "react";
 import { shrinkPhoto } from "./shrink-photo";
 
 type PhotoFieldProps = {
+  /** Уже сохранённое фото: его можно не менять. */
+  currentUrl?: string;
   error?: string;
   onBusyChange: (busy: boolean) => void;
 };
 
-export function PhotoField({ error, onBusyChange }: PhotoFieldProps) {
+export function PhotoField({
+  currentUrl,
+  error,
+  onBusyChange,
+}: PhotoFieldProps) {
   const id = useId();
   const [preview, setPreview] = useState<string>();
   const [problem, setProblem] = useState<string>();
+  const shown = preview ?? currentUrl;
   const message = problem ?? (preview ? undefined : error);
 
   useEffect(() => {
@@ -21,7 +28,9 @@ export function PhotoField({ error, onBusyChange }: PhotoFieldProps) {
     };
   }, [preview]);
 
-  async function choose({ currentTarget: input }: ChangeEvent<HTMLInputElement>) {
+  async function choose({
+    currentTarget: input,
+  }: ChangeEvent<HTMLInputElement>) {
     const source = input.files?.[0];
     if (!source) return;
 
@@ -46,7 +55,7 @@ export function PhotoField({ error, onBusyChange }: PhotoFieldProps) {
   return (
     <div className="flex flex-col gap-1.5">
       <label
-        className={`relative flex aspect-4/3 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-photo bg-tint text-center transition-colors has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-primary md:aspect-square ${preview ? "rounded-br-none" : ""} ${message ? "outline-2 -outline-offset-2 outline-danger outline-dashed" : ""}`}
+        className={`relative flex aspect-4/3 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-photo bg-tint text-center transition-colors has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-primary md:aspect-square ${shown ? "rounded-br-none" : ""} ${message ? "outline-2 -outline-offset-2 outline-danger outline-dashed" : ""}`}
       >
         <input
           type="file"
@@ -57,13 +66,14 @@ export function PhotoField({ error, onBusyChange }: PhotoFieldProps) {
           aria-describedby={message ? id : undefined}
           className="sr-only"
         />
-        {preview ? (
+        {shown ? (
           <>
             <Image
-              src={preview}
+              src={shown}
               alt="Ваше фото товара"
               fill
-              unoptimized
+              sizes="(min-width: 1240px) 560px, (min-width: 768px) 50vw, 100vw"
+              unoptimized={Boolean(preview)}
               className="object-cover"
             />
             <span className="absolute right-0 bottom-0 rounded-tl-photo bg-background px-5 py-3 font-medium text-primary">

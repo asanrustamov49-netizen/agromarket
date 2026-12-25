@@ -11,11 +11,11 @@ import type { Shop } from "../schemas";
 type ShopFormProps = { regions: Region[]; shop?: Shop; needsPhone: boolean };
 
 export function ShopForm({ regions, shop, needsPhone }: ShopFormProps) {
-  const { onSubmit, pending, saved, errorOf } = useSaveForm(submitShop);
+  const { formProps, pending, saved, errorOf } = useSaveForm(submitShop);
   const submitLabel = shop ? "Сохранить" : "Открыть магазин";
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-5">
+    <form {...formProps} className="flex flex-col gap-5">
       <TextField
         label="Название магазина"
         name="name"
@@ -42,6 +42,16 @@ export function ShopForm({ regions, shop, needsPhone }: ShopFormProps) {
           </option>
         ))}
       </SelectField>
+      <TextField
+        label="Где забрать товар"
+        name="pickupPlace"
+        placeholder="Село, улица, дом"
+        hint="Покупатель увидит это в корзине и заказе"
+        maxLength={200}
+        defaultValue={shop?.pickupPlace}
+        error={errorOf("pickupPlace")}
+        required
+      />
       {needsPhone && (
         <TextField
           label="Телефон"

@@ -4,6 +4,7 @@ import { APIError } from "better-auth/api";
 import { getPool } from "@/lib/db";
 import { parseAuthEnv } from "@/lib/env/server";
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "../password-policy";
+import { isEmailLoginEnabled } from "./email-login";
 import { sendAuthEmail } from "./send-auth-email";
 
 const HOUR = 60 * 60;
@@ -112,7 +113,7 @@ function createAuth() {
     },
 
     emailAndPassword: {
-      enabled: true,
+      enabled: isEmailLoginEnabled(),
       requireEmailVerification: true,
       minPasswordLength: MIN_PASSWORD_LENGTH,
       maxPasswordLength: MAX_PASSWORD_LENGTH,
@@ -159,8 +160,7 @@ function createAuth() {
           before: async (user) => ({
             data: {
               ...user,
-              name:
-                user.name.trim().slice(0, MAX_NAME_LENGTH) || "Покупатель",
+              name: user.name.trim().slice(0, MAX_NAME_LENGTH) || "Покупатель",
             },
           }),
         },

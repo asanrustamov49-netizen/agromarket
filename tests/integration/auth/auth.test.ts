@@ -3,7 +3,10 @@ import { afterAll, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import { getPool } from "@/lib/db";
 import { getAuth } from "@/modules/auth/server/auth";
 import { blockUser } from "@/modules/auth/server/block-user";
-import { getCurrentUser, requireAdmin } from "@/modules/auth/server/current-user";
+import {
+  getCurrentUser,
+  requireAdmin,
+} from "@/modules/auth/server/current-user";
 
 const mocks = vi.hoisted(() => ({
   letters: [] as { to: string; subject: string; url: string }[],
@@ -137,7 +140,10 @@ afterAll(async () => {
   await getPool().query("DELETE FROM users WHERE email LIKE $1", [
     `%@${emailDomain}`,
   ]);
-  await getPool().query("DELETE FROM auth_rate_limits WHERE split_part(key, '|', 1) = ANY($1)", [usedIps]);
+  await getPool().query(
+    "DELETE FROM auth_rate_limits WHERE split_part(key, '|', 1) = ANY($1)",
+    [usedIps],
+  );
   await getPool().end();
 });
 
@@ -163,9 +169,9 @@ test("роль нельзя назначить себе ни при регист
   await call(mocks.letters[0].url);
   const cookie = cookiesOf(await signIn());
 
-  expect(
-    (await call("/update-user", { role: "admin" }, cookie)).ok,
-  ).toBe(false);
+  expect((await call("/update-user", { role: "admin" }, cookie)).ok).toBe(
+    false,
+  );
   expect((await findUser()).role).toBe("customer");
 });
 
@@ -196,7 +202,9 @@ test("новый пароль завершает старые сессии, а �
   await registerAndSignIn();
   const { id } = await findUser();
   await call("/request-password-reset", { email });
-  const letter = mocks.letters.find(({ subject }) => subject === "Новый пароль");
+  const letter = mocks.letters.find(
+    ({ subject }) => subject === "Новый пароль",
+  );
   const token = new URL(letter!.url).pathname.split("/").at(-1);
   const reset = (newPassword: string) =>
     call("/reset-password", { token, newPassword });

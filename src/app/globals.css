@@ -4,19 +4,51 @@
 :root {
   color-scheme: light;
 
+  /* Синий — Иссык-Куль, жёлтый — баткенский абрикос, фон — холодный светлый. */
+  --canvas: #f0f2f6;
   --background: #ffffff;
-  --surface: #f1f4f0;
-  --tint: #e6f1e4;
-  --foreground: #18261d;
-  --muted: #566359;
-  --primary: #1f5f3b;
-  --primary-deep: #174a2d;
-  --danger: #b8321f;
-  --border: #e2e7e1;
-  --border-strong: #76837a;
+  --surface: #e6eaf0;
+  --tint: #e0ecf6;
+  --foreground: #14181f;
+  --muted: #4a5361;
+  --primary: #0e5484;
+  --primary-deep: #0a3a5e;
+  --danger: #b3261e;
+  --border: #d3dae3;
+  --border-strong: #6b7686;
+  --accent: #ffb43a;
+  --accent-deep: #f7a01c;
+  /* Второстепенный текст на тёмно-синем. */
+  --on-deep: #b9d0e3;
+  /* Листья логотипа. */
+  --leaf: #3f9b5b;
+  --leaf-light: #a9d8a4;
+  /* Ящики категорий. */
+  --crate-tomato: #fbded6;
+  --crate-berry: #f5dde8;
+  --crate-wheat: #ebebcd;
+  --crate-nut: #eee0d1;
+  --crate-honey: #fde6b8;
+  --crate-other: #d9ebdc;
 }
 
 @theme inline {
+  /* Плавность одна на весь сайт: быстрый старт и мягкая остановка. */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --color-accent-deep: var(--accent-deep);
+  --color-on-deep: var(--on-deep);
+  --color-crate-tomato: var(--crate-tomato);
+  --color-crate-berry: var(--crate-berry);
+  --color-crate-wheat: var(--crate-wheat);
+  --color-crate-nut: var(--crate-nut);
+  --color-crate-honey: var(--crate-honey);
+  --color-crate-other: var(--crate-other);
+  --color-canvas: var(--canvas);
+  --color-leaf: var(--leaf);
+  --color-leaf-light: var(--leaf-light);
+  --color-accent: var(--accent);
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-tint: var(--tint);
@@ -28,27 +60,52 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
 
-  --font-sans: var(--font-geologica), Arial, sans-serif;
+  --font-sans: var(--font-golos), Arial, sans-serif;
 
-  --radius-control: 0.875rem;
-  --radius-photo: 1.25rem;
-  --radius-cover: 2.25rem;
+  /* Весь ряд размеров в одном месте: основной текст 15 px, второстепенный 14 px. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.0625rem;
+  --text-2xl: 1.25rem;
+  --text-3xl: 1.5rem;
+  --text-4xl: 1.625rem;
+  --text-5xl: 1.875rem;
+  --text-7xl: 3rem;
+
+  --radius-control: 0.625rem;
+  --radius-photo: 0.875rem;
+  --radius-cover: 1.25rem;
 }
 
 @layer base {
+  /* Место под прокрутку занято всегда: при открытии окна страница не прыгает. */
+  html {
+    scrollbar-gutter: stable;
+    /* Шапка и нижнее меню не закрывают то, к чему перешли клавишей Tab. */
+    scroll-padding-block: 5rem 6rem;
+  }
+
+  /* Затемнение окна не достаёт до места под прокрутку: красим его тем же тоном. */
+  html:has(dialog:modal) {
+    overflow: hidden;
+    background: color-mix(in srgb, var(--canvas) 55%, rgb(10 24 40));
+  }
+
   body {
-    background: var(--background);
+    background: var(--canvas);
     color: var(--foreground);
-    font-size: 1.0625rem;
-    font-weight: 350;
+    font-size: 0.9375rem;
+    font-weight: 400;
     line-height: 1.5;
   }
 
   h1,
   h2 {
     font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.12;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
     text-wrap: balance;
   }
 
@@ -56,20 +113,326 @@
     cursor: pointer;
   }
 
-  :focus-visible {
-    outline: 3px solid var(--primary);
-    outline-offset: 3px;
+  /* Палец не наводит, поэтому нажатие видно всегда. */
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
   }
+
+  a:active {
+    color: var(--primary-deep);
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--primary);
+  }
+
+  /* Safari на телефоне приближает страницу, если текст в поле мельче 16 px. */
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: 1rem;
+    }
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Прокрутка без дорожки: виден только ползунок. */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 0.1875rem solid transparent;
+    border-radius: 999px;
+    background: rgb(20 24 31 / 32%) content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(20 24 31 / 55%);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: rgb(20 24 31 / 40%) transparent;
+      scrollbar-width: thin;
+    }
+  }
+}
+
+@layer components {
+  /* Синяя полоса: нажатие и рамка фокуса на ней белые, иначе их не видно. */
+  .on-primary a:active {
+    color: #ffffff;
+  }
+
+  .on-primary :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .select-control {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e5484' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.875rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25rem;
+    cursor: pointer;
+  }
+
+  .select-control:hover {
+    border-color: var(--primary);
+  }
+
+  @supports (appearance: base-select) {
+    .select-control,
+    .select-control::picker(select) {
+      appearance: base-select;
+    }
+
+    .select-control {
+      align-items: center;
+      overflow: clip;
+      overflow-clip-margin: content-box;
+      white-space: nowrap;
+    }
+
+    .select-control::picker-icon {
+      display: none;
+    }
+
+    .select-control:open {
+      border-color: var(--primary);
+    }
+
+    .select-control::picker(select) {
+      max-width: calc(100vw - 2.25rem);
+      max-height: 31rem;
+      white-space: normal;
+      scrollbar-color: rgb(20 24 31 / 40%) transparent;
+      scrollbar-width: thin;
+      margin-block: 0.375rem;
+      padding: 0.375rem;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 0.875rem;
+      background: var(--background);
+      box-shadow: 0 12px 32px rgb(20 24 31 / 16%);
+    }
+
+    .select-control option {
+      display: flex;
+      min-height: 2.875rem;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0.875rem;
+      border-radius: 0.5rem;
+    }
+
+    .select-control option:is(:hover, :focus-visible) {
+      outline: none;
+      background: var(--canvas);
+    }
+
+    .select-control option:checked {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .select-control option:disabled {
+      background: none;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .select-control option::checkmark {
+      order: 1;
+      margin-left: auto;
+    }
+  }
+
+  /* Ящик категории темнеет под пальцем или курсором. */
+  .crate {
+    transition: filter 200ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .crate:is(:hover, :active) {
+    filter: brightness(0.965);
+  }
+
+  /* Ответ раскрывается плавно там, где браузер это умеет. */
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 320ms cubic-bezier(0.32, 0.72, 0, 1),
+      content-visibility 320ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .modal {
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    color: inherit;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition:
+      opacity 200ms cubic-bezier(0.32, 0.72, 0, 1),
+      transform 200ms cubic-bezier(0.32, 0.72, 0, 1),
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+
+  .modal::backdrop {
+    background: rgb(10 24 40 / 0%);
+    transition:
+      background-color 200ms,
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+
+  .modal[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .modal[open]::backdrop {
+    background: rgb(10 24 40 / 45%);
+  }
+
+  @starting-style {
+    .modal[open] {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+
+    .modal[open]::backdrop {
+      background: rgb(10 24 40 / 0%);
+    }
+  }
+
+  /* Тур затемняет страницу сам, вокруг подсвеченного места. */
+  .modal.tour::backdrop {
+    background: none;
+  }
+
+  .spotlight {
+    box-shadow: 0 0 0 200vmax rgb(10 24 40 / 62%);
+    transition: inset 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .tour-card {
+    transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .tip-bubble {
+    transform: translateY(0.25rem);
+    transition:
+      opacity 150ms ease-out,
+      transform 150ms ease-out;
+  }
+
+  :is(:hover, :focus-within) > .tip-bubble {
+    transform: none;
+  }
+}
+
+/* Белая карточка с тонкой границей. */
+@utility panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-photo);
+  background: var(--background);
 }
 
 @utility page-width {
   width: 100%;
-  max-width: 77.5rem;
+  max-width: 90rem;
   margin-inline: auto;
-  padding-inline: 1.125rem;
+  padding-inline: 1rem;
 
   @media (width >= 48rem) {
-    padding-inline: 2rem;
+    padding-inline: 1.5rem;
+  }
+}
+
+/*
+ * Отметка открытого раздела переезжает к новому пункту. Без слоя, чтобы убрать
+ * фон, который пункт получает в браузерах без привязки к элементу.
+ */
+@supports (anchor-scope: --current) {
+  .sliding {
+    isolation: isolate;
+    anchor-scope: --current;
+  }
+
+  .sliding:not(.sliding-icon)
+    > :is([aria-current="page"], [aria-selected="true"]),
+  .sliding-icon > :is([aria-current="page"], [aria-selected="true"]) > svg {
+    anchor-name: --current;
+    background: none;
+  }
+
+  .sliding:has(> :is([aria-current="page"], [aria-selected="true"]))::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    position-anchor: --current;
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+    border-radius: var(--radius-control);
+    background: var(--tint);
+    transition: inset 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .sliding-tabs:has(
+      > :is([aria-current="page"], [aria-selected="true"])
+    )::before {
+    border-radius: 0.5rem;
+    background: var(--background);
+  }
+
+  .sliding-icon:has(
+      > :is([aria-current="page"], [aria-selected="true"])
+    )::before {
+    border-radius: 999px;
+  }
+
+  .on-primary
+    .sliding:has(> :is([aria-current="page"], [aria-selected="true"]))::before {
+    background: rgb(255 255 255 / 14%);
   }
 }
 

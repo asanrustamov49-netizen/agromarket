@@ -90,6 +90,7 @@ npm run dev
 | `npm run db:create -- имя` | Создать файл SQL-миграции |
 | `npm run admin:grant -- email` | Назначить администратора в базе из `.env.local` |
 | `npm run db:migrate` | Применить миграции к базе из `.env.local` |
+| `npm run db:seed` | Добавить демо-магазины и товары (повторный запуск безопасен) |
 | `npm run build` | Production-сборка |
 
 ## Environment variables

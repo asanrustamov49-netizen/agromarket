@@ -13,9 +13,7 @@ export function PauseButton({ product }: { product: OwnProduct }) {
     <Button
       variant={isPaused ? "primary" : "outline"}
       pending={pending}
-      onClick={() =>
-        startTransition(() => togglePaused(product.id, !isPaused))
-      }
+      onClick={() => startTransition(() => togglePaused(product.id, !isPaused))}
     >
       {isPaused ? "Вернуть в продажу" : "Снять с продажи"}
     </Button>

@@ -1,3 +1,4 @@
+import { isEmailLoginEnabled } from "../server/email-login";
 import { isGoogleEnabled } from "../server/google";
 import { GoogleButton } from "./google-button";
 
@@ -8,7 +9,11 @@ export function GoogleSignIn() {
   return (
     <>
       <GoogleButton />
-      <p className="text-center text-muted">или по email</p>
+      <p className="text-center text-muted">
+        {isEmailLoginEnabled()
+          ? "или по email"
+          : "Отдельная регистрация не нужна: аккаунт появится при первом входе."}
+      </p>
     </>
   );
 }

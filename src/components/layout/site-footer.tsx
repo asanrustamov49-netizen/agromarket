@@ -1,14 +1,56 @@
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { Logo } from "./logo";
 
+const groups = [
+  {
+    title: "Покупателям",
+    links: [
+      { href: "/catalog", label: "Каталог" },
+      { href: "/favorites", label: "Избранное" },
+      { href: "/orders", label: "Мои заказы" },
+    ],
+  },
+  {
+    title: "Продавцам",
+    links: [
+      { href: "/seller", label: "Мой магазин" },
+      { href: "/seller/orders", label: "Заказы покупателей" },
+    ],
+  },
+];
+
+/** Подвал тихий: светлый фон, ссылки и одна строка о проекте. */
 export function SiteFooter() {
   return (
-    <footer className="mt-16 bg-tint">
-      <div className="page-width py-10">
-        <p className="text-xl font-bold tracking-tighter text-primary-deep">
-          {siteConfig.name}
-        </p>
-        <p className="mt-2 max-w-md text-base text-muted">
-          {siteConfig.description}
+    <footer className="mt-10 border-t border-border bg-background md:mt-16">
+      <div className="page-width grid grid-cols-2 gap-6 py-7 md:grid-cols-[1fr_auto_auto] md:gap-x-16 md:py-10">
+        <div className="max-md:col-span-2">
+          <Link href="/" className="inline-flex min-h-11 items-center text-xl">
+            <Logo />
+          </Link>
+          <p className="mt-1 max-w-sm text-base text-muted">
+            {siteConfig.description}
+          </p>
+        </div>
+        {groups.map(({ title, links }) => (
+          <nav key={title} aria-label={title}>
+            <p className="flex min-h-11 items-center text-base text-muted">
+              {title}
+            </p>
+            {links.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className="flex min-h-11 items-center transition-colors hover:text-primary md:min-h-9"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        ))}
+        <p className="col-span-full border-t border-border pt-4 text-sm text-muted">
+          Учебный проект: магазины и товары показаны для примера.
         </p>
       </div>
     </footer>

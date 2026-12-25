@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { AuthScreen, authLinkStyles } from "@/modules/auth/components/auth-screen";
+import {
+  AuthScreen,
+  authLinkStyles,
+} from "@/modules/auth/components/auth-screen";
 import { GoogleSignIn } from "@/modules/auth/components/google-sign-in";
 import { LoginForm } from "@/modules/auth/components/login-form";
+import { isEmailLoginEnabled } from "@/modules/auth/server/email-login";
 import { returnErrorMessage } from "@/modules/auth/error-messages";
 
 export const metadata: Metadata = { title: "Вход" };
@@ -15,6 +19,14 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
         <LoginNotice searchParams={searchParams} />
       </Suspense>
       <GoogleSignIn />
+      {isEmailLoginEnabled() && <EmailLogin />}
+    </AuthScreen>
+  );
+}
+
+function EmailLogin() {
+  return (
+    <>
       <LoginForm />
       <div className="flex flex-col items-start">
         <Link href="/register" className={authLinkStyles}>
@@ -24,7 +36,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
           Забыли пароль?
         </Link>
       </div>
-    </AuthScreen>
+    </>
   );
 }
 

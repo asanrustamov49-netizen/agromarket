@@ -1,14 +1,12 @@
 import { expect, test } from "vitest";
 import { formatPhone, normalizePhone } from "@/modules/users/phone";
 
-test.each([
-  "0555 123 456",
-  "555123456",
-  "996555123456",
-  "+996 (555) 12-34-56",
-])("номер %s приводится к E.164", (input) => {
-  expect(normalizePhone(input)).toBe("+996555123456");
-});
+test.each(["0555 123 456", "555123456", "996555123456", "+996 (555) 12-34-56"])(
+  "номер %s приводится к E.164",
+  (input) => {
+    expect(normalizePhone(input)).toBe("+996555123456");
+  },
+);
 
 test("номер другой страны принимается только с кодом", () => {
   expect(normalizePhone("+7 701 123 45 67")).toBe("+77011234567");

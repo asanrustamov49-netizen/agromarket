@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { authClient } from "../client";
+import { pathAfterLogin } from "../open-page";
 import { authErrorMessage } from "../error-messages";
 
 export function GoogleButton() {
@@ -15,7 +16,7 @@ export function GoogleButton() {
     const { error } = await authClient.signIn
       .social({
         provider: "google",
-        callbackURL: "/account",
+        callbackURL: pathAfterLogin(),
         errorCallbackURL: "/login",
       })
       .catch(() => ({ error: true }));

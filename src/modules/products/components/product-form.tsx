@@ -30,7 +30,7 @@ export function ProductForm({
   suggestedName,
   categories,
 }: ProductFormProps) {
-  const { onSubmit, pending, errorOf } = useSaveForm(submitProduct);
+  const { formProps, pending, errorOf } = useSaveForm(submitProduct);
   const [unit, setUnit] = useState<Unit>(template?.unit ?? "kg");
   const [photoBusy, setPhotoBusy] = useState(false);
   const [described, setDescribed] = useState(false);
@@ -38,7 +38,7 @@ export function ProductForm({
 
   return (
     <form
-      onSubmit={onSubmit}
+      {...formProps}
       noValidate
       className="grid gap-6 md:grid-cols-2 md:gap-14"
     >
@@ -92,7 +92,7 @@ export function ProductForm({
             {unitChoices.map(({ value, label }) => (
               <label
                 key={value}
-                className="flex min-h-11 cursor-pointer items-center justify-center rounded-[0.7rem] text-muted transition-colors has-checked:bg-background has-checked:font-medium has-checked:text-foreground has-focus-visible:outline-3 has-focus-visible:outline-primary"
+                className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors has-checked:bg-background has-checked:font-medium has-checked:text-foreground has-focus-visible:outline-3 has-focus-visible:outline-primary"
               >
                 <input
                   type="radio"

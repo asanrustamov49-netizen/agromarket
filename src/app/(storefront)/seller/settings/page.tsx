@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Настройки магазина"
 
 export default function ShopSettingsPage() {
   return (
-    <div className="mx-auto w-full max-w-xl px-4.5 pt-4 md:pt-12">
+    <div className="mx-auto w-full max-w-xl px-4 pt-4 md:pt-8">
       <Link
         href="/seller"
         className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"

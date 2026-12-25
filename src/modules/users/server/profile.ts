@@ -21,9 +21,8 @@ export async function updateProfile(
   userId: string,
   { name, phone }: ProfileInput,
 ): Promise<void> {
-  await getPool().query("UPDATE users SET name = $2, phone = $3 WHERE id = $1", [
-    userId,
-    name,
-    phone,
-  ]);
+  await getPool().query(
+    "UPDATE users SET name = $2, phone = $3 WHERE id = $1",
+    [userId, name, phone],
+  );
 }

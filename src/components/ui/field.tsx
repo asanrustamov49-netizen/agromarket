@@ -10,7 +10,7 @@ export const describeField = (id: string, { hint, error }: FieldTexts) => ({
 });
 
 export const fieldControlStyles =
-  "min-h-13 w-full rounded-control border border-border-strong bg-background px-4 placeholder:text-muted aria-invalid:border-2 aria-invalid:border-danger disabled:bg-surface disabled:text-muted";
+  "min-h-12 w-full rounded-control border border-border-strong bg-background px-4 transition-colors hover:border-primary placeholder:text-muted aria-invalid:border-2 aria-invalid:border-danger disabled:bg-surface disabled:text-muted";
 
 type FieldProps = FieldTexts & { id: string; children: ReactNode };
 

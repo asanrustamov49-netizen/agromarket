@@ -12,14 +12,14 @@ import type { Address, Region } from "../types";
 type AddressFormProps = { regions: Region[]; address?: Address };
 
 export function AddressForm({ regions, address }: AddressFormProps) {
-  const { onSubmit, pending, errorOf } = useSaveForm(
+  const { formProps, pending, errorOf } = useSaveForm(
     saveAddress.bind(null, address?.id ?? null),
   );
   const [regionCode, setRegionCode] = useState(address?.regionCode ?? "");
   const region = regions.find(({ code }) => code === regionCode);
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-5">
+    <form {...formProps} className="flex flex-col gap-5">
       <SelectField
         label="Область или город"
         name="regionCode"

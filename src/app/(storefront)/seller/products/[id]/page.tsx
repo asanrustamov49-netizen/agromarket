@@ -9,6 +9,10 @@ import { OfferForm } from "@/modules/products/components/offer-form";
 import { PauseButton } from "@/modules/products/components/pause-button";
 import { productIdSchema } from "@/modules/products/schemas";
 import { findOwnProduct } from "@/modules/products/server/products";
+import { formatAmount } from "@/modules/products/units";
+import { photoUrl } from "@/modules/products/photo-url";
+import type { OwnProduct as OwnProductData } from "@/modules/products/types";
+import type { Shop } from "@/modules/sellers/schemas";
 import { findShop } from "@/modules/sellers/server/shop";
 
 export const metadata: Metadata = { title: "Мой товар" };
@@ -17,7 +21,7 @@ type Props = PageProps<"/seller/products/[id]">;
 
 export default function OwnProductPage(props: Props) {
   return (
-    <div className="page-width pt-4 md:pt-12">
+    <div className="page-width pt-4 md:pt-8">
       <Link
         href="/seller"
         className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
@@ -29,6 +33,18 @@ export default function OwnProductPage(props: Props) {
       </Suspense>
     </div>
   );
+}
+
+function saleState(product: OwnProductData, shop: Shop): string {
+  if (product.isHidden) {
+    return "Скрыт из-за жалоб покупателей. Вернуть товар может администратор";
+  }
+  if (product.status === "paused") {
+    return "Снят с продажи, покупатели его не видят";
+  }
+  return shop.isSuspended
+    ? "Магазин приостановлен, покупатели не видят товар"
+    : "В продаже";
 }
 
 async function OwnProduct({ params, searchParams }: Props) {
@@ -43,7 +59,12 @@ async function OwnProduct({ params, searchParams }: Props) {
   if (!product) notFound();
 
   const isPaused = product.status === "paused";
-  const justAdded = "added" in (await searchParams) && !isPaused;
+  const isVisible = !isPaused && !product.isHidden && !shop.isSuspended;
+  const belowMinimum =
+    product.minOrder !== null &&
+    Number(product.stock) > 0 &&
+    Number(product.stock) < Number(product.minOrder);
+  const justAdded = "added" in (await searchParams) && isVisible;
 
   return (
     <>
@@ -63,14 +84,12 @@ async function OwnProduct({ params, searchParams }: Props) {
           </Link>
         </div>
       ) : (
-        <p className="mt-2 text-muted md:text-xl">
-          {isPaused ? "Снят с продажи, покупатели его не видят" : "В продаже"}
-        </p>
+        <p className="mt-2 text-muted md:text-xl">{saleState(product, shop)}</p>
       )}
       <div className="mt-6 grid gap-7 md:mt-9 md:grid-cols-2 md:gap-14">
         <div className="relative aspect-4/3 overflow-hidden rounded-photo bg-surface md:aspect-square">
           <Image
-            src={`/photos/${product.photoKey}`}
+            src={photoUrl(product.photoKey)}
             alt={product.name}
             fill
             sizes="(min-width: 1240px) 560px, (min-width: 768px) 50vw, 100vw"
@@ -78,10 +97,23 @@ async function OwnProduct({ params, searchParams }: Props) {
           />
         </div>
         <div>
+          {belowMinimum && product.minOrder && (
+            <p className="mb-5 rounded-control bg-tint px-4 py-3 text-primary-deep">
+              Осталось меньше минимального заказа (
+              {formatAmount(product.minOrder, product.unit)}), поэтому
+              покупатели видят «Нет в наличии».
+            </p>
+          )}
           <h2 className="mb-5 text-2xl">Цена и остаток</h2>
           <OfferForm product={product} />
           <div className="mt-8 flex flex-wrap gap-3 border-t border-border pt-6">
-            {!isPaused && (
+            <Link
+              href={`/seller/products/${product.id}/edit`}
+              className={buttonStyles("soft")}
+            >
+              Изменить фото и описание
+            </Link>
+            {isVisible && (
               <Link
                 href={`/product/${product.id}`}
                 className={buttonStyles("soft")}
@@ -89,7 +121,7 @@ async function OwnProduct({ params, searchParams }: Props) {
                 Как видит покупатель
               </Link>
             )}
-            <PauseButton product={product} />
+            {!product.isHidden && <PauseButton product={product} />}
           </div>
         </div>
       </div>

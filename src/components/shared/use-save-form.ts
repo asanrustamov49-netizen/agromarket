@@ -9,9 +9,16 @@ import type { FormState } from "./form-state";
 
 type SaveAction = (state: FormState, form: FormData) => Promise<FormState>;
 
-/** Отправка через onSubmit: `<form action>` стёр бы введённое при ошибке. */
+/**
+ * Обычно работает onSubmit: один `<form action>` стёр бы введённое при ошибке.
+ * `action` нужен для раннего нажатия: пока страница загружается, React запомнит
+ * его и отправит форму сам. Для этого действие обёрнуто в обычную функцию.
+ */
 export function useSaveForm(action: SaveAction) {
-  const [state, submit, pending] = useActionState(action, {});
+  const [state, submit, pending] = useActionState(
+    (previous: FormState, form: FormData) => action(previous, form),
+    {},
+  );
   const formRef = useRef<HTMLFormElement>(null);
 
   // Ошибка может быть выше кнопки и не видна: переводим к первой из них.
@@ -30,7 +37,7 @@ export function useSaveForm(action: SaveAction) {
   }
 
   return {
-    onSubmit,
+    formProps: { action: submit, onSubmit },
     pending,
     saved: state.saved === true,
     errorOf: (field: string) => state.errors?.[field]?.[0],

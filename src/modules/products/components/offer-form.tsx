@@ -4,18 +4,20 @@ import { useSaveForm } from "@/components/shared/use-save-form";
 import { Button } from "@/components/ui/button";
 import { submitOffer } from "../actions";
 import type { OwnProduct } from "../types";
+import { formatAmount, toInput } from "../units";
 import { OfferFields } from "./offer-fields";
 
-/** 120.00 → 120, 95.50 → 95,5: так, как число написал бы человек. */
-const toInput = (value: string) => String(Number(value)).replace(".", ",");
-
 export function OfferForm({ product }: { product: OwnProduct }) {
-  const { onSubmit, pending, saved, errorOf } = useSaveForm(
+  const { formProps, pending, saved, errorOf } = useSaveForm(
     submitOffer.bind(null, product.id),
   );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+    <form {...formProps} noValidate className="flex flex-col gap-5">
+      <input type="hidden" name="seenStock" value={product.stock} />
+      <p className="text-muted">
+        Сейчас в наличии: {formatAmount(product.stock, product.unit)}
+      </p>
       <OfferFields
         unit={product.unit}
         price={toInput(product.price)}

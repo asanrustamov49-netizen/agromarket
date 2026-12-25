@@ -6,11 +6,19 @@ import {
   type FieldTexts,
 } from "./field";
 
-/** Варианты передаются как `<option>`: на телефоне открывается привычный список. */
+/**
+ * Свой вид списка задан в globals.css поверх обычного `<select>`: клавиатура и
+ * программы чтения работают сами, а старый браузер покажет привычный список.
+ */
 type SelectFieldProps = Omit<ComponentProps<"select">, "id" | "className"> &
   FieldTexts;
 
-export function SelectField({ label, hint, error, ...props }: SelectFieldProps) {
+export function SelectField({
+  label,
+  hint,
+  error,
+  ...props
+}: SelectFieldProps) {
   const id = useId();
   const texts = { label, hint, error };
 
@@ -19,7 +27,7 @@ export function SelectField({ label, hint, error, ...props }: SelectFieldProps) 
       <select
         {...props}
         {...describeField(id, texts)}
-        className={fieldControlStyles}
+        className={`${fieldControlStyles} select-control text-ellipsis`}
       />
     </Field>
   );

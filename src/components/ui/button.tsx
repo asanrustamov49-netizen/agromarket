@@ -1,30 +1,48 @@
 import type { ComponentProps } from "react";
 
-type ButtonVariant = "primary" | "soft" | "outline";
+type ButtonVariant = "primary" | "accent" | "soft" | "outline" | "quiet";
+/** compact — для таблиц и плотных списков. */
+type ButtonSize = "regular" | "compact";
 
 const base =
-  "inline-flex min-h-13 items-center justify-center gap-2 rounded-control px-6 text-center font-medium transition duration-150 active:scale-[0.98] disabled:bg-surface disabled:text-muted disabled:active:scale-100";
+  "inline-flex items-center justify-center gap-2 rounded-control text-center font-medium transition-colors disabled:bg-surface disabled:text-muted";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-white hover:bg-primary-deep",
+  primary:
+    "bg-primary text-white hover:bg-primary-deep active:bg-primary-deep active:text-white",
+  /** Главная кнопка на синем фоне. */
+  accent:
+    "bg-accent text-foreground hover:bg-accent-deep active:text-foreground",
   outline:
-    "border border-border-strong bg-background text-foreground hover:bg-surface",
-  soft: "bg-tint text-primary-deep hover:bg-primary hover:text-white",
+    "border border-border bg-background text-foreground hover:border-border-strong active:bg-canvas",
+  /** Второстепенное действие, которое повторяется в каждой строке. */
+  quiet: "text-primary hover:bg-canvas active:bg-tint disabled:bg-transparent",
+  soft: "bg-tint text-primary-deep hover:bg-border",
+};
+
+const sizes: Record<ButtonSize, string> = {
+  regular: "min-h-11 px-5",
+  compact: "min-h-11 px-4",
 };
 
 /** Вид кнопки для ссылок: `<Link className={buttonStyles()}>`. */
-export function buttonStyles(variant: ButtonVariant = "primary"): string {
-  return `${base} ${variants[variant]}`;
+export function buttonStyles(
+  variant: ButtonVariant = "primary",
+  size: ButtonSize = "regular",
+): string {
+  return `${base} ${sizes[size]} ${variants[variant]}`;
 }
 
 type ButtonProps = Omit<ComponentProps<"button">, "className"> & {
   variant?: ButtonVariant;
+  size?: ButtonSize;
   /** Блокирует повторное нажатие, пока действие выполняется. */
   pending?: boolean;
 };
 
 export function Button({
   variant = "primary",
+  size,
   pending = false,
   disabled,
   type = "button",
@@ -36,7 +54,7 @@ export function Button({
       type={type}
       disabled={disabled || pending}
       aria-busy={pending || undefined}
-      className={buttonStyles(variant)}
+      className={buttonStyles(variant, size)}
     />
   );
 }

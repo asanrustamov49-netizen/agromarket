@@ -2,34 +2,46 @@ import Image from "next/image";
 import Link from "next/link";
 import { categoryPhoto } from "@/modules/categories/photos";
 import type { Category } from "@/modules/categories/types";
+import { catalogHref, type ListingParams } from "../listing-params";
 
-type CategoryLinksProps = { categories: Category[]; current?: string };
+type CategoryLinksProps = {
+  categories: Category[];
+  /** Остальные фильтры при смене категории сохраняются. */
+  params?: Partial<ListingParams>;
+};
 
-/** На телефоне ряд листается вбок, на компьютере помещается целиком. */
-export function CategoryLinks({ categories, current }: CategoryLinksProps) {
+const rowStyles =
+  "-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden";
+
+/** Невысокий ряд: товары видны сразу под ним. На телефоне листается вбок. */
+export function CategoryLinks({ categories, params = {} }: CategoryLinksProps) {
   return (
-    <ul className="-mx-4.5 flex [scrollbar-width:none] gap-3 overflow-x-auto px-4.5 py-1 md:mx-0 md:grid md:grid-cols-6 md:gap-6 md:px-0">
+    <ul data-tour="catalog-categories" className={rowStyles}>
       {categories.map(({ slug, name }) => {
-        const isCurrent = slug === current;
+        const isCurrent = slug === params.category;
         return (
-          <li key={slug} className="w-26 shrink-0 md:w-auto">
+          <li
+            key={slug}
+            // На телефоне выбранная категория не должна остаться за краем.
+            className={`shrink-0 ${isCurrent ? "max-md:order-first" : ""}`}
+          >
             <Link
               // Повторное нажатие на выбранную категорию снимает её.
-              href={isCurrent ? "/catalog" : `/catalog?category=${slug}`}
+              href={catalogHref({
+                ...params,
+                category: isCurrent ? "" : slug,
+                pages: 1,
+              })}
               aria-current={isCurrent ? "true" : undefined}
-              className="group block rounded-photo leading-tight font-medium aria-[current=true]:text-primary"
+              className="flex min-h-11 items-center gap-2 rounded-control border border-border bg-background py-1 pr-3.5 pl-1 font-medium whitespace-nowrap transition-colors hover:border-border-strong aria-[current=true]:border-primary aria-[current=true]:bg-tint aria-[current=true]:text-primary-deep"
             >
-              <span
-                className={`relative mb-2.5 block aspect-square overflow-hidden rounded-photo bg-surface ${isCurrent ? "outline-3 outline-offset-2 outline-primary" : ""}`}
-              >
-                <Image
-                  src={categoryPhoto(slug)}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 190px, 104px"
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-              </span>
+              <Image
+                src={categoryPhoto(slug)}
+                alt=""
+                width={88}
+                height={88}
+                className="size-9 rounded-[0.4375rem] object-cover"
+              />
               {name}
             </Link>
           </li>
@@ -41,15 +53,12 @@ export function CategoryLinks({ categories, current }: CategoryLinksProps) {
 
 export function CategoryLinksSkeleton() {
   return (
-    <div
-      aria-hidden="true"
-      className="flex gap-3 overflow-hidden py-1 md:grid md:grid-cols-6 md:gap-6"
-    >
+    <div aria-hidden="true" className={rowStyles}>
       {Array.from({ length: 6 }, (_, index) => (
-        <div key={index} className="w-26 shrink-0 animate-pulse md:w-auto">
-          <div className="aspect-square rounded-photo bg-surface" />
-          <div className="mt-2.5 h-5 w-3/4 rounded-md bg-surface" />
-        </div>
+        <div
+          key={index}
+          className="h-11 w-36 shrink-0 animate-pulse rounded-control bg-surface"
+        />
       ))}
     </div>
   );

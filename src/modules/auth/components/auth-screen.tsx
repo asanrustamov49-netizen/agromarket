@@ -22,7 +22,7 @@ export function AuthScreen({ title, description, children }: AuthScreenProps) {
           className="object-cover"
         />
       </div>
-      <div className="relative -mt-8 mr-7 rounded-tr-photo bg-background px-4.5 pt-6 md:m-0 md:flex md:flex-col md:justify-center md:px-12 md:py-12">
+      <div className="relative -mt-8 mr-7 rounded-tr-photo bg-canvas px-4 pt-6 md:m-0 md:flex md:flex-col md:justify-center md:px-12 md:py-12">
         <div className="-mr-7 md:mx-auto md:w-full md:max-w-md">
           <h1 className="text-3xl md:text-5xl">{title}</h1>
           {description && (

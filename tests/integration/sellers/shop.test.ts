@@ -41,7 +41,11 @@ afterAll(async () => {
   await getPool().end();
 });
 
-const shop = { name: "Сад Айгуль", regionCode: "KG-Y" };
+const shop = {
+  name: "Сад Айгуль",
+  regionCode: "KG-Y",
+  pickupPlace: "Бостери, 5",
+};
 
 test("магазин открывается сразу, телефон спрашивается один раз", async () => {
   expect(await submitShop({}, toForm(shop))).toHaveProperty("errors.phone");
@@ -61,7 +65,10 @@ test("магазин открывается сразу, телефон спра�
 test("два одновременных запроса открывают один магазин владельца сессии", async () => {
   const stranger = await createUser();
   const form = { ...shop, phone: "0555123456", userId: stranger };
-  await Promise.all([submitShop({}, toForm(form)), submitShop({}, toForm(form))]);
+  await Promise.all([
+    submitShop({}, toForm(form)),
+    submitShop({}, toForm(form)),
+  ]);
 
   const { rows } = await getPool().query(
     "SELECT user_id FROM sellers WHERE user_id = ANY($1)",

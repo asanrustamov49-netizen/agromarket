@@ -14,7 +14,8 @@ type TemplatePickerProps = {
   templates: ProductTemplate[];
 };
 
-const simplify = (text: string) => text.toLowerCase().replaceAll("ё", "е").trim();
+const simplify = (text: string) =>
+  text.toLowerCase().replaceAll("ё", "е").trim();
 
 const formLink = (values: Record<string, string>) =>
   `/seller/products/new?${new URLSearchParams(values)}`;

@@ -16,31 +16,46 @@ export type ProductCardData = {
 
 type ProductCardProps = {
   product: ProductCardData;
+  isFirstScreen?: boolean;
   /** Кнопка покупки. Лежит поверх ссылки, которая занимает всю карточку. */
   action?: ReactNode;
+  /** Кнопка в углу фото, например сердце. */
+  corner?: ReactNode;
 };
 
-export function ProductCard({ product, action }: ProductCardProps) {
+export function ProductCard({
+  product,
+  isFirstScreen = false,
+  action,
+  corner,
+}: ProductCardProps) {
   const { href, title, price, unit, origin, imageUrl, isAvailable } = product;
 
   return (
-    <article className="group relative flex flex-col">
-      <div className="relative aspect-square overflow-hidden rounded-photo bg-surface">
+    <article
+      data-tour="card"
+      className="panel group relative flex flex-col transition-colors hover:border-border-strong"
+    >
+      <div className="relative aspect-square md:aspect-5/4 overflow-hidden rounded-t-[0.8125rem] bg-surface">
         <Image
           src={imageUrl}
           alt=""
           fill
-          sizes="(min-width: 1240px) 276px, (min-width: 768px) 25vw, 50vw"
-          className={`object-cover transition-transform duration-300 group-hover:scale-[1.03] ${isAvailable ? "" : "opacity-45 grayscale"}`}
+          loading={isFirstScreen ? "eager" : "lazy"}
+          fetchPriority={isFirstScreen ? "high" : "auto"}
+          sizes="(min-width: 1440px) 335px, (min-width: 768px) 25vw, 50vw"
+          className={`object-cover ${isAvailable ? "" : "opacity-45 grayscale"}`}
         />
+        {/* Ценник: белый вырез в углу фото, как на базарном ящике. */}
+        <p className="absolute -bottom-px -left-px rounded-tr-photo bg-background pt-2 pr-3.5 pl-3 text-base md:pl-4 text-muted">
+          <span className="text-2xl font-semibold tracking-tight text-foreground tabular-nums md:text-[1.375rem]">
+            {formatSom(price)}
+          </span>{" "}
+          сом/{unit}
+        </p>
       </div>
-      <p className="mt-3 text-base text-muted">
-        <span className="text-2xl font-semibold tracking-tight text-foreground">
-          {formatSom(price)}
-        </span>{" "}
-        сом/{unit}
-      </p>
-      <h3 className="mt-1 leading-snug font-medium">
+      {corner}
+      <h3 className="mt-1 px-3 leading-snug font-medium md:px-4 wrap-anywhere transition-colors group-hover:text-primary">
         <Link
           href={href}
           className="after:absolute after:inset-0 after:rounded-photo focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-primary"
@@ -48,14 +63,14 @@ export function ProductCard({ product, action }: ProductCardProps) {
           {title}
         </Link>
       </h3>
-      <p className="mt-0.5 mb-3 text-base text-muted">{origin}</p>
-      <div className="relative z-10 mt-auto grid">
+      <p className="mt-0.5 px-3 pb-3 text-base leading-snug text-muted md:px-4 md:pb-4">
+        {origin}
+      </p>
+      <div className="relative z-10 mt-auto grid px-3 pb-3 empty:hidden md:px-4 md:pb-4">
         {isAvailable ? (
           action
         ) : (
-          <p className="flex min-h-13 items-center justify-center rounded-control bg-surface text-muted">
-            Нет в наличии
-          </p>
+          <p className="text-base font-medium text-danger">Нет в наличии</p>
         )}
       </div>
     </article>

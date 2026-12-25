@@ -1,33 +1,22 @@
 import "server-only";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { getPool } from "@/lib/db";
 
-const folder = path.join(process.cwd(), ".data", "photos");
-
-/**
- * Папка на диске — только для разработки: на Vercel диск не сохраняется.
- * Постоянное хранилище выбирает владелец (D-20), замена нужна только здесь.
- */
-export const canStorePhotos = process.env.NODE_ENV !== "production";
-
-function filePath(key: string): string {
-  if (!canStorePhotos) {
-    throw new Error("Хранилище фотографий не настроено (D-20)");
-  }
-  if (!/^[0-9a-f-]{36}\.jpg$/.test(key)) throw new Error("Неверный ключ фото");
-  return path.join(folder, key);
-}
-
+/** Фото продавцов хранятся в базе (D-20). Другое хранилище меняется только здесь. */
 export async function putPhoto(key: string, bytes: Uint8Array): Promise<void> {
-  const file = filePath(key);
-  await mkdir(folder, { recursive: true });
-  await writeFile(file, bytes, { flag: "wx" });
+  await getPool().query(
+    "INSERT INTO product_photos (key, bytes) VALUES ($1, $2)",
+    [key, Buffer.from(bytes)],
+  );
 }
 
-export async function getPhoto(key: string): Promise<Uint8Array> {
-  return readFile(filePath(key));
+export async function getPhoto(key: string): Promise<Uint8Array | undefined> {
+  const { rows } = await getPool().query<{ bytes: Buffer }>(
+    "SELECT bytes FROM product_photos WHERE key = $1",
+    [key],
+  );
+  return rows[0]?.bytes;
 }
 
 export async function deletePhoto(key: string): Promise<void> {
-  await rm(filePath(key), { force: true });
+  await getPool().query("DELETE FROM product_photos WHERE key = $1", [key]);
 }

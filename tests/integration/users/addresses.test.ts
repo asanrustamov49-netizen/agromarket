@@ -60,9 +60,9 @@ test("чужой адрес нельзя прочитать, изменить, �
 
   expect(await listAddresses(stranger)).toEqual([]);
   expect(await findAddress(stranger, id)).toBeUndefined();
-  expect(await updateAddress(stranger, id, { ...address, street: "Чужая" })).toBe(
-    false,
-  );
+  expect(
+    await updateAddress(stranger, id, { ...address, street: "Чужая" }),
+  ).toBe(false);
   await deleteAddress(stranger, id);
   await setDefaultAddress(stranger, id);
 

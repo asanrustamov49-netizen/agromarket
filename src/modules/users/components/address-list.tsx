@@ -23,9 +23,7 @@ export function AddressList({ addresses }: { addresses: Address[] }) {
             )}
           </p>
           <p className="text-muted wrap-anywhere">
-            {[address.locality, address.regionName]
-              .filter(Boolean)
-              .join(", ")}
+            {[address.locality, address.regionName].filter(Boolean).join(", ")}
           </p>
           {address.instructions && (
             <p className="mt-1 wrap-anywhere">{address.instructions}</p>

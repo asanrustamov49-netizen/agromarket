@@ -2,7 +2,7 @@
 
 import { TextField } from "@/components/ui/text-field";
 import { authClient } from "../client";
-import { openPage } from "../open-page";
+import { openPage, pathAfterLogin } from "../open-page";
 import { AuthForm } from "./auth-form";
 
 export function LoginForm() {
@@ -12,7 +12,7 @@ export function LoginForm() {
       pendingLabel="Входим…"
       onSubmit={async ({ email, password }) => {
         const { error } = await authClient.signIn.email({ email, password });
-        if (!error) openPage("/account");
+        if (!error) openPage(pathAfterLogin());
         return error;
       }}
     >

@@ -2,10 +2,13 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { getPool } from "@/lib/db";
 import { deletePhoto, putPhoto } from "@/lib/storage";
-import type { ProductInput } from "../schemas";
+import type { DetailsInput, ProductInput } from "../schemas";
 import type { OwnProduct } from "../types";
 
-const columns = `id, name, photo_key AS "photoKey", unit, price, stock, status`;
+const columns = `id, name, description, photo_key AS "photoKey", unit, price,
+  stock, min_order AS "minOrder", status, hidden_at IS NOT NULL AS "isHidden"`;
+
+const UNIQUE_VIOLATION = "23505";
 
 /** Все запросы продавца ограничены его магазином: чужой товар не найдётся. */
 export async function listOwnProducts(sellerId: string): Promise<OwnProduct[]> {
@@ -28,8 +31,13 @@ export async function findOwnProduct(
 }
 
 export type CreateResult =
-  | { id: string }
-  | { problem: "duplicate" | "closed-category" };
+  { id: string } | { problem: "duplicate" | "closed-category" };
+
+async function savePhoto(photo: File): Promise<string> {
+  const key = `${randomUUID()}.jpg`;
+  await putPhoto(key, new Uint8Array(await photo.arrayBuffer()));
+  return key;
+}
 
 export async function createProduct(
   sellerId: string,
@@ -41,8 +49,7 @@ export async function createProduct(
   );
   if (open.length === 0) return { problem: "closed-category" };
 
-  const photoKey = `${randomUUID()}.jpg`;
-  await putPhoto(photoKey, new Uint8Array(await photo.arrayBuffer()));
+  const photoKey = await savePhoto(photo);
 
   try {
     const { rows } = await getPool().query<{ id: string }>(
@@ -72,15 +79,53 @@ export async function createProduct(
   return { problem: "duplicate" };
 }
 
+/** Остаток мог уменьшить заказ: меняем только то число, которое продавец видел. */
 export async function updateOffer(
   sellerId: string,
   id: string,
   { price, stock }: { price: string; stock: string },
-): Promise<void> {
-  await getPool().query(
-    "UPDATE products SET price = $3, stock = $4 WHERE seller_id = $1 AND id = $2",
-    [sellerId, id, price, stock],
+  seenStock: string,
+): Promise<boolean> {
+  const { rowCount } = await getPool().query(
+    `UPDATE products SET price = $3, stock = $4
+     WHERE seller_id = $1 AND id = $2 AND stock = $5`,
+    [sellerId, id, price, stock, seenStock],
   );
+  return rowCount === 1;
+}
+
+/** Прежнее фото удаляется только после успешной записи нового. */
+export async function updateDetails(
+  sellerId: string,
+  id: string,
+  { name, description, minOrder, photo }: DetailsInput,
+): Promise<"saved" | "duplicate" | "not-found"> {
+  const newKey = photo ? await savePhoto(photo) : null;
+
+  try {
+    const { rows } = await getPool().query<{ oldKey: string }>(
+      `UPDATE products AS product
+       SET name = $3, description = $4, min_order = $5,
+         photo_key = COALESCE($6, old.photo_key)
+       FROM (
+         SELECT id, photo_key FROM products
+         WHERE seller_id = $1 AND id = $2 FOR UPDATE
+       ) AS old
+       WHERE product.id = old.id
+       RETURNING old.photo_key AS "oldKey"`,
+      [sellerId, id, name, description, minOrder, newKey],
+    );
+    const unused = rows[0] ? newKey && rows[0].oldKey : newKey;
+    // Товар уже сохранён: лишний файл не повод показывать продавцу ошибку.
+    if (unused) await deletePhoto(unused).catch(console.error);
+    return rows[0] ? "saved" : "not-found";
+  } catch (error) {
+    if (newKey) await deletePhoto(newKey);
+    if ((error as { code?: string }).code === UNIQUE_VIOLATION) {
+      return "duplicate";
+    }
+    throw error;
+  }
 }
 
 export async function setPaused(
