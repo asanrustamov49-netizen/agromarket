@@ -79,7 +79,7 @@ export function SellerOrderActions({ partId, status }: Props) {
           <p className="text-base text-muted">
             Товар вернётся в продажу. Если его больше нет, исправьте остаток.
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 max-md:*:flex-auto">
             <Button
               pending={pending}
               onClick={() => run(() => stop.action(partId, reason))}
@@ -92,7 +92,7 @@ export function SellerOrderActions({ partId, status }: Props) {
           </div>
         </>
       ) : (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 max-md:*:flex-auto">
           <Button
             pending={pending}
             onClick={() => run(() => advanceOrder(partId, next.move))}

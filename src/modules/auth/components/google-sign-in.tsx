@@ -10,7 +10,7 @@ export function GoogleSignIn() {
   return (
     <>
       <GoogleButton />
-      <p className="text-center text-sm text-muted">
+      <p className="-mt-3 text-center text-sm text-muted">
         <Link
           href="/privacy"
           className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-primary"
@@ -18,7 +18,7 @@ export function GoogleSignIn() {
           Какие данные мы получим от Google
         </Link>
       </p>
-      <p className="text-center text-muted">
+      <p className="-mt-3 text-center text-muted">
         {isEmailLoginEnabled()
           ? "или по email"
           : "Отдельная регистрация не нужна: аккаунт появится при первом входе."}

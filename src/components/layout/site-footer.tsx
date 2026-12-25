@@ -24,12 +24,12 @@ const groups = [
 export function SiteFooter() {
   return (
     <footer className="mt-10 border-t border-border bg-background md:mt-16">
-      <div className="page-width grid grid-cols-2 gap-6 py-7 md:grid-cols-[1fr_auto_auto] md:gap-x-16 md:py-10">
+      <div className="page-width grid grid-cols-2 gap-x-6 gap-y-3 py-5 md:grid-cols-[1fr_auto_auto] md:gap-x-16 md:py-10">
         <div className="max-md:col-span-2">
           <Link href="/" className="inline-flex min-h-11 items-center text-xl">
             <Logo />
           </Link>
-          <p className="mt-1 max-w-sm text-base text-muted">
+          <p className="mt-1 max-w-sm text-base text-muted max-md:hidden">
             {siteConfig.description}
           </p>
         </div>

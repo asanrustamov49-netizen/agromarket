@@ -54,7 +54,8 @@ export function Button({
       type={type}
       disabled={disabled || pending}
       aria-busy={pending || undefined}
-      className={buttonStyles(variant, size)}
+      // На телефоне кнопка формы во всю ширину: по ней легко попасть.
+      className={`${buttonStyles(variant, size)} ${type === "submit" ? "max-md:w-full" : ""}`}
     />
   );
 }

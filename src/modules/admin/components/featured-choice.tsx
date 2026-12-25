@@ -43,8 +43,8 @@ export function FeaturedChoice({ product }: { product: Choice }) {
             sizes="(min-width: 1024px) 180px, 45vw"
             className={`object-cover ${isOnSale ? "" : "opacity-45 grayscale"}`}
           />
-          <span className="absolute top-2 right-2 grid size-9 place-items-center rounded-full bg-background text-transparent transition-colors group-hover:text-border-strong group-aria-pressed:bg-primary group-aria-pressed:text-white">
-            <Icon name="check" />
+          <span className="absolute top-2 right-2 grid size-9 place-items-center rounded-full bg-background text-primary transition-colors group-aria-pressed:bg-primary group-aria-pressed:text-white">
+            <Icon name={isFeatured ? "check" : "plus"} />
           </span>
         </span>
         <span className="mt-2.5 block leading-snug font-medium wrap-anywhere group-hover:text-primary">

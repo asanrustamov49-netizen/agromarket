@@ -58,7 +58,7 @@ async function Orders({ searchParams }: PageProps<"/admin/orders">) {
             { label: "Покупатель", labelOnPhone: true },
             { label: "Магазин", labelOnPhone: true },
             { label: "Состояние" },
-            { label: "Сумма", align: "end" },
+            { label: "Сумма", align: "end", phoneCorner: true },
           ]}
           rows={rows.map((order) => ({
             key: order.id,
@@ -66,7 +66,7 @@ async function Orders({ searchParams }: PageProps<"/admin/orders">) {
               <span key="number">
                 <Link
                   href={`${path}/${order.id}`}
-                  className="font-semibold text-primary tabular-nums underline-offset-4 hover:underline max-md:flex max-md:min-h-11 max-md:items-center"
+                  className="font-semibold text-primary tabular-nums underline-offset-4 hover:underline max-md:text-xl"
                 >
                   № {order.number}
                 </Link>
@@ -88,7 +88,7 @@ async function Orders({ searchParams }: PageProps<"/admin/orders">) {
               </span>,
               <span
                 key="total"
-                className="font-semibold whitespace-nowrap tabular-nums"
+                className="font-semibold whitespace-nowrap tabular-nums max-md:text-xl"
               >
                 {formatSom(order.total)} сом
               </span>,

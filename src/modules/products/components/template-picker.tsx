@@ -47,29 +47,30 @@ export function TemplatePicker({ categories, templates }: TemplatePickerProps) {
       />
       <div className="mt-8 grid gap-9 md:grid-cols-2 md:gap-x-14 md:gap-y-12">
         {sections.map(({ slug, name, items }) => (
-          <section key={slug} className="flex gap-4 md:gap-5">
+          <section
+            key={slug}
+            className="grid grid-cols-[auto_minmax(0,1fr)] content-start items-center gap-x-3 gap-y-3 md:gap-x-5"
+          >
             <Image
               src={categoryPhoto(slug)}
               alt=""
               width={96}
               height={96}
-              className="size-16 shrink-0 rounded-control object-cover md:size-24 md:rounded-photo"
+              className="size-11 rounded-control object-cover md:row-span-2 md:size-24 md:self-start md:rounded-photo"
             />
-            <div>
-              <h2 className="mb-3 text-xl md:text-2xl">{name}</h2>
-              <ul className="flex flex-wrap gap-2">
-                {items.map((template) => (
-                  <li key={template.name}>
-                    <Link
-                      href={formLink({ template: template.name })}
-                      className="flex min-h-11 items-center rounded-control bg-tint px-4 font-medium text-primary-deep transition-colors hover:bg-primary hover:text-white"
-                    >
-                      {template.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <h2 className="text-xl md:text-2xl">{name}</h2>
+            <ul className="flex flex-wrap gap-2 max-md:col-span-2">
+              {items.map((template) => (
+                <li key={template.name}>
+                  <Link
+                    href={formLink({ template: template.name })}
+                    className="flex min-h-11 items-center rounded-control bg-tint px-4 font-medium text-primary-deep transition-colors hover:bg-primary hover:text-white"
+                  >
+                    {template.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         ))}
       </div>

@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/ui/back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -21,7 +22,7 @@ import {
   statusLabel,
 } from "@/modules/orders/statuses";
 import { findShop } from "@/modules/sellers/server/shop";
-import { formatPhone } from "@/modules/users/phone";
+import { CallLink } from "@/modules/users/components/call-link";
 
 export const metadata: Metadata = { title: "Заказы покупателей" };
 
@@ -46,12 +47,7 @@ async function SellerOrders({ searchParams }: Props) {
 
   return (
     <>
-      <Link
-        href="/seller"
-        className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
-      >
-        {shop.name}
-      </Link>
+      <BackLink href="/seller">{shop.name}</BackLink>
       <div className="mt-1 mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl md:text-5xl">Заказы покупателей</h1>
         <TabLinks
@@ -108,15 +104,8 @@ function SellerOrderCard({ order }: { order: SellerOrder }) {
           </p>
         )}
         {order.reason && <p className="text-muted">Причина: {order.reason}</p>}
-        <p className="wrap-anywhere">
-          {order.customerName}
-          <a
-            href={`tel:${order.customerPhone}`}
-            className="flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
-          >
-            Позвонить: {formatPhone(order.customerPhone)}
-          </a>
-        </p>
+        <p className="wrap-anywhere">{order.customerName}</p>
+        <CallLink phone={order.customerPhone} />
         <SellerOrderActions
           key={order.status}
           partId={order.id}

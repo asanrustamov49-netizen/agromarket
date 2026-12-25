@@ -60,7 +60,7 @@ export function CaseList({ cases, isDecided }: CaseListProps) {
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap items-start gap-2">
+            <div className="flex flex-wrap items-start gap-2 max-md:w-full max-md:*:flex-auto max-md:[&_button]:w-full">
               <DecisionButton
                 decision={isShop ? "shop.restored" : "product.restored"}
                 subjectId={id}

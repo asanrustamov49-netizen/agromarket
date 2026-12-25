@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { buttonStyles } from "@/components/ui/button";
+import { MoreMenu } from "@/components/ui/more-menu";
 import { StatusMessage } from "@/components/ui/status-message";
 import { formatSom } from "@/lib/format/money";
 import { requireUser } from "@/modules/auth/server/current-user";
@@ -69,11 +70,24 @@ async function ShopProducts({ shop }: { shop: Shop }) {
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-        <div>
+        <div className="max-md:flex max-md:w-full max-md:items-center max-md:justify-between max-md:gap-3">
           <h1 className="text-3xl wrap-anywhere md:text-5xl">{shop.name}</h1>
+          <div data-tour="shop-links" className="-mr-2 md:hidden">
+            <MoreMenu title={shop.name}>
+              <Link href="/seller/settings" className={buttonStyles("outline")}>
+                Изменить магазин
+              </Link>
+              <Link
+                href={`/sellers/${shop.id}`}
+                className={buttonStyles("outline")}
+              >
+                Как видит покупатель
+              </Link>
+            </MoreMenu>
+          </div>
           <div
             data-tour="shop-links"
-            className="mt-1 flex flex-wrap gap-x-6 font-medium text-primary"
+            className="mt-1 flex max-md:hidden flex-wrap gap-x-6 font-medium text-primary"
           >
             <Link
               href="/seller/settings"

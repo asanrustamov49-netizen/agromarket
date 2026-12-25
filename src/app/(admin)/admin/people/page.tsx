@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { DataTable } from "@/components/ui/data-table";
+import { MoreMenu } from "@/components/ui/more-menu";
 import { StatusTag } from "@/components/ui/status-tag";
 import { AdminPage, ListSkeleton } from "@/modules/admin/components/admin-page";
 import { DecisionButton } from "@/modules/admin/components/decision-button";
@@ -53,9 +54,9 @@ async function People({ searchParams }: PageProps<"/admin/people">) {
           columns={[
             { label: "Человек" },
             { label: "Магазин" },
-            { label: "Заказов", align: "end", labelOnPhone: true },
+            { label: "Заказов", align: "end", hideOnPhone: true },
             { label: "Состояние" },
-            { label: "Действия", align: "end" },
+            { label: "Действия", align: "end", phoneCorner: true },
           ]}
           rows={rows.map((person) => ({
             key: person.id,
@@ -65,7 +66,17 @@ async function People({ searchParams }: PageProps<"/admin/people">) {
               <span key="orders" className="tabular-nums">
                 {person.orders}
               </span>,
-              <PersonStatus key="status" person={person} />,
+              <span
+                key="status"
+                className="flex flex-wrap items-baseline gap-x-4"
+              >
+                <PersonStatus person={person} />
+                {person.orders > 0 && (
+                  <span className="text-muted tabular-nums md:hidden">
+                    Заказов: {person.orders}
+                  </span>
+                )}
+              </span>,
               <PersonActions key="actions" person={person} />,
             ],
           }))}
@@ -92,7 +103,9 @@ function ShopName({
 }: {
   person: Person;
 }) {
-  if (!shopId) return <span className="text-muted">Нет магазина</span>;
+  if (!shopId) {
+    return <span className="text-muted max-md:hidden">Нет магазина</span>;
+  }
   return (
     <>
       <Link
@@ -101,7 +114,7 @@ function ShopName({
       >
         {shop}
       </Link>
-      <span className="block text-base text-muted">
+      <span className="text-base text-muted max-md:ml-3 md:block">
         Товаров: {products}
         {isDemo && ", пример"}
       </span>
@@ -123,8 +136,11 @@ function PersonStatus({ person }: { person: Person }) {
 
 function PersonActions({ person }: { person: Person }) {
   const { id, name, shopId, shop, isBlocked, isSuspended, isAdmin } = person;
-  if (isBlocked) {
-    return (
+  const canStop = shopId && shop && !isSuspended;
+  if (isAdmin && !shopId) return null;
+
+  const actions = (variant: "outline" | "quiet") =>
+    isBlocked ? (
       <DecisionButton
         decision="user.unblocked"
         subjectId={id}
@@ -132,42 +148,58 @@ function PersonActions({ person }: { person: Person }) {
         label="Разблокировать"
         variant="soft"
       />
+    ) : (
+      <>
+        {shopId && shop && isSuspended && (
+          <DecisionButton
+            key="restore"
+            decision="shop.restored"
+            subjectId={shopId}
+            subject={shop}
+            label="Вернуть магазин"
+            variant="soft"
+          />
+        )}
+        {canStop && (
+          <DecisionButton
+            key="suspend"
+            decision="shop.suspended"
+            subjectId={shopId}
+            subject={shop}
+            label="Остановить магазин"
+            variant={variant}
+            confirm="Товары пропадут с сайта. Полученные заказы продавец завершит."
+          />
+        )}
+        {!isAdmin && (
+          <DecisionButton
+            decision="user.blocked"
+            subjectId={id}
+            subject={name}
+            label="Заблокировать"
+            variant={variant}
+            confirm={
+              shopId
+                ? "Человек не сможет войти, а его магазин пропадёт с сайта."
+                : "Человек не сможет войти."
+            }
+          />
+        )}
+      </>
     );
-  }
 
   return (
-    <div
-      className={`flex flex-wrap gap-x-1 md:justify-end ${isSuspended ? "" : "max-md:-ml-4 md:-mr-4"}`}
-    >
-      {shopId && shop && (
-        <DecisionButton
-          key={isSuspended ? "restore" : "suspend"}
-          decision={isSuspended ? "shop.restored" : "shop.suspended"}
-          subjectId={shopId}
-          subject={shop}
-          label={isSuspended ? "Вернуть магазин" : "Остановить магазин"}
-          variant={isSuspended ? "soft" : "quiet"}
-          confirm={
-            isSuspended
-              ? undefined
-              : "Товары пропадут с сайта. Полученные заказы продавец завершит."
-          }
-        />
-      )}
-      {!isAdmin && (
-        <DecisionButton
-          decision="user.blocked"
-          subjectId={id}
-          subject={name}
-          label="Заблокировать"
-          variant="quiet"
-          confirm={
-            shopId
-              ? "Человек не сможет войти, а его магазин пропадёт с сайта."
-              : "Человек не сможет войти."
-          }
-        />
-      )}
-    </div>
+    <>
+      <div className="-mt-2 -mr-2 md:hidden">
+        <MoreMenu title={shop ? `${name}, «${shop}»` : name}>
+          {actions("outline")}
+        </MoreMenu>
+      </div>
+      <div
+        className={`flex flex-wrap justify-end gap-x-1 max-md:hidden ${isSuspended || isBlocked ? "" : "-mr-4"}`}
+      >
+        {actions("quiet")}
+      </div>
+    </>
   );
 }

@@ -317,6 +317,10 @@
       overlay 200ms allow-discrete;
   }
 
+  .modal.sheet:not([open]) {
+    transform: translateY(2rem);
+  }
+
   .modal::backdrop {
     background: rgb(10 24 40 / 0%);
     transition:
@@ -338,6 +342,10 @@
     .modal[open] {
       opacity: 0;
       transform: translateY(-0.5rem);
+    }
+
+    .modal.sheet[open] {
+      transform: translateY(2rem);
     }
 
     .modal[open]::backdrop {

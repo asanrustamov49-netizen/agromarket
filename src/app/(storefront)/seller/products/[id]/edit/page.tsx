@@ -1,5 +1,5 @@
+import { BackLink } from "@/components/ui/back-link";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { requireUser } from "@/modules/auth/server/current-user";
@@ -35,12 +35,9 @@ async function EditProduct({ params }: Props) {
 
   return (
     <>
-      <Link
-        href={`/seller/products/${product.id}`}
-        className="inline-flex min-h-11 items-center font-medium text-primary wrap-anywhere underline-offset-4 hover:underline"
-      >
+      <BackLink href={`/seller/products/${product.id}`}>
         {product.name}
-      </Link>
+      </BackLink>
       <h1 className="mt-1 mb-6 text-3xl md:mb-9 md:text-5xl">Изменить товар</h1>
       <DetailsForm product={product} />
     </>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { BackLink } from "@/components/ui/back-link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { z } from "zod";
@@ -22,12 +22,7 @@ type Props = PageProps<"/admin/orders/[id]">;
 export default function OrderPage({ params }: Props) {
   return (
     <div className="px-4 pt-4 pb-12 md:px-8 lg:px-10 lg:pt-7">
-      <Link
-        href="/admin/orders"
-        className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
-      >
-        Все заказы
-      </Link>
+      <BackLink href="/admin/orders">Все заказы</BackLink>
       <Suspense fallback={<ListSkeleton />}>
         <Order params={params} />
       </Suspense>

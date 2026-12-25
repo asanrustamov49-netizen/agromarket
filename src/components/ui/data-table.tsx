@@ -6,6 +6,9 @@ type Column = {
   align?: "end";
   /** На телефоне подпись столбца повторяется рядом со значением. */
   labelOnPhone?: boolean;
+  /** На телефоне стоит в правом верхнем углу строки: сумма или меню. */
+  phoneCorner?: boolean;
+  hideOnPhone?: boolean;
   className?: string;
 };
 
@@ -43,15 +46,21 @@ export function DataTable({ caption, columns, rows }: DataTableProps) {
             <tr
               key={key}
               role="row"
-              className="border-b border-border transition-colors last:border-b-0 max-md:flex max-md:flex-col max-md:gap-1.5 max-md:py-4 md:hover:bg-surface"
+              className="border-b border-border transition-colors last:border-b-0 max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:gap-x-3 max-md:gap-y-1 max-md:py-4 md:hover:bg-surface"
             >
               {cells.map((cell, index) => {
-                const { label, align, labelOnPhone } = columns[index];
+                const { label, align, labelOnPhone, phoneCorner, hideOnPhone } =
+                  columns[index];
+                const place = phoneCorner
+                  ? "max-md:col-start-2 max-md:row-start-1"
+                  : index === 0
+                    ? "max-md:row-start-1"
+                    : "max-md:col-span-2";
                 return (
                   <td
                     key={label}
                     role="cell"
-                    className={`align-middle empty:hidden md:px-3 md:py-3 md:empty:table-cell md:first:pl-0 md:last:pr-0 ${align ? "md:text-right" : ""}`}
+                    className={`${place} ${hideOnPhone ? "max-md:hidden" : ""} align-middle empty:hidden md:px-3 md:py-3 md:empty:table-cell md:first:pl-0 md:last:pr-0 ${align ? "md:text-right" : ""}`}
                   >
                     {labelOnPhone && (
                       <span aria-hidden className="text-muted md:hidden">

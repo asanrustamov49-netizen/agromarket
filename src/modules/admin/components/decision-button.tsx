@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type MouseEvent } from "react";
 import type { FormState } from "@/components/shared/form-state";
 import { Button } from "@/components/ui/button";
 import { submitDecision } from "../actions";
@@ -30,11 +30,15 @@ export function DecisionButton({
   const [pending, startTransition] = useTransition();
   const error = state.errors?.decision?.[0];
 
-  const run = () =>
+  const run = (event: MouseEvent<HTMLElement>) => {
+    const menu = event.currentTarget.closest("dialog");
     startTransition(async () => {
-      setState(await submitDecision(decision, subjectId));
+      const result = await submitDecision(decision, subjectId);
+      setState(result);
       setAsking(false);
+      if (!result.errors) menu?.close();
     });
+  };
 
   if (asking) {
     return (

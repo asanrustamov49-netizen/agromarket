@@ -34,7 +34,7 @@ export function AddToCart({ product, inCart }: AddToCartProps) {
           onChange={setValue}
         />
         {isSaved ? (
-          <Link href="/cart" className={buttonStyles()}>
+          <Link href="/cart" className={`${buttonStyles()} max-md:w-full`}>
             Перейти в корзину
           </Link>
         ) : (

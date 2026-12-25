@@ -81,7 +81,7 @@ function Person({ user: { name, email, role } }: { user: CurrentUser }) {
         </h1>
         <p className="mt-0.5 text-muted wrap-anywhere">{email}</p>
       </div>
-      <div className="flex flex-wrap gap-2.5 max-md:w-full">
+      <div className="flex flex-wrap gap-2.5 max-md:w-full max-md:*:flex-auto max-md:[&_button]:w-full">
         {role === "admin" && (
           <Link href="/admin" className={buttonStyles("outline")}>
             <Icon name="journal" />

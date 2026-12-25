@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/ui/back-link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,12 +23,7 @@ type Props = PageProps<"/seller/products/[id]">;
 export default function OwnProductPage(props: Props) {
   return (
     <div className="page-width pt-4 md:pt-8">
-      <Link
-        href="/seller"
-        className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
-      >
-        Мой магазин
-      </Link>
+      <BackLink href="/seller">Мой магазин</BackLink>
       <Suspense fallback={<p className="text-muted">Загружаем товар…</p>}>
         <OwnProduct {...props} />
       </Suspense>

@@ -45,7 +45,7 @@ export default function CatalogPage({ searchParams }: Props) {
         fallback={
           <>
             <CategoryLinksSkeleton />
-            <div className="mt-4 mb-8 h-44 rounded-control bg-surface md:h-21 md:w-120" />
+            <div className="mt-4 mb-8 h-11 rounded-control bg-surface md:h-21 md:w-120" />
             <div className="pt-10">
               <ProductGridSkeleton count={8} />
             </div>

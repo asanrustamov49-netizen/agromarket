@@ -1,5 +1,5 @@
+import { BackLink } from "@/components/ui/back-link";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { requireUser } from "@/modules/auth/server/current-user";
@@ -13,12 +13,7 @@ export const metadata: Metadata = { title: "Настройки магазина"
 export default function ShopSettingsPage() {
   return (
     <div className="mx-auto w-full max-w-xl px-4 pt-4 md:pt-8">
-      <Link
-        href="/seller"
-        className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
-      >
-        Мой магазин
-      </Link>
+      <BackLink href="/seller">Мой магазин</BackLink>
       <h1 className="mt-1 mb-7 text-3xl md:text-5xl">Настройки магазина</h1>
       <Suspense fallback={<p className="text-muted">Загружаем…</p>}>
         <ShopSettings />

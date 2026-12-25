@@ -64,7 +64,7 @@ export function CartRow({ item }: { item: CartItem }) {
           </p>
         )}
         {/* На телефоне кнопки занимают всю ширину, под фото. */}
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 max-md:mt-1 max-md:-ml-19 md:justify-start">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 max-md:mt-3 max-md:-ml-19 md:justify-start">
           {!offerProblem(item) && (
             <QuantityInput
               label={name}

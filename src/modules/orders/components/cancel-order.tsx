@@ -20,7 +20,7 @@ export function CancelOrder({ partId }: { partId: string }) {
   return (
     <div className="flex flex-col gap-3">
       <p className="font-medium">Отменить заказ у этого продавца?</p>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 max-md:*:flex-auto">
         <Button
           pending={pending}
           onClick={() =>

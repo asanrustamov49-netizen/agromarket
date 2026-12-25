@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/ui/back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,7 +18,7 @@ import {
   isStopped,
   statusLabel,
 } from "@/modules/orders/statuses";
-import { formatPhone } from "@/modules/users/phone";
+import { CallLink } from "@/modules/users/components/call-link";
 
 export const metadata: Metadata = { title: "Заказ" };
 
@@ -42,12 +43,7 @@ async function Order({ params, searchParams }: Props) {
 
   return (
     <>
-      <Link
-        href="/orders"
-        className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
-      >
-        Мои заказы
-      </Link>
+      <BackLink href="/orders">Мои заказы</BackLink>
       <div className="mt-1 mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
         <div>
           <h1 className="text-3xl md:text-5xl">Заказ № {order.number}</h1>
@@ -115,14 +111,7 @@ function Part({ part, createdAt }: { part: OrderPart; createdAt: Date }) {
             </Tip>
           </p>
         )}
-        {part.phone && (
-          <a
-            href={`tel:${part.phone}`}
-            className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
-          >
-            Позвонить: {formatPhone(part.phone)}
-          </a>
-        )}
+        {part.phone && <CallLink phone={part.phone} />}
         {isWaiting && <CancelOrder partId={part.id} />}
         {isAccepted && (
           <p className="text-base text-muted">
