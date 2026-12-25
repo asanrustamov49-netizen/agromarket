@@ -120,7 +120,7 @@ SQL migrations находятся в `db/migrations/`. Миграции посл
 - [ ] Delivery workflow.
 - [ ] Integration/E2E tests.
 - [ ] Security и performance review.
-- [ ] Production deployment.
+- [x] Production deployment: https://agromarket-gilt.vercel.app
 
 ## Документация
 | Файл | Назначение |
