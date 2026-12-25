@@ -22,6 +22,7 @@ export type ProductDetails = ListedProduct & {
   sellerId: string;
   category: string;
   categorySlug: string;
+  isDemo: boolean;
 };
 
 /** Остаток меньше минимального заказа купить нельзя. */
@@ -140,7 +141,7 @@ export const findProduct = cache(async function findProduct(
   const { rows } = await getPool().query<ProductDetails>(
     `SELECT ${listedColumns}, product.description, stock, min_order AS "minOrder", seller.name AS shop,
        seller.id AS "sellerId",
-       category.name AS category, category_slug AS "categorySlug"
+       category.name AS category, category_slug AS "categorySlug", is_demo AS "isDemo"
      ${visible} AND product.id = $1`,
     [id],
   );

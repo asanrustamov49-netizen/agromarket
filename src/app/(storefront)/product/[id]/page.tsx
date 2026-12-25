@@ -3,6 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { StructuredData } from "@/components/shared/structured-data";
+import { siteConfig } from "@/config/site";
+import { siteUrl } from "@/lib/env/site-url";
+import { productData } from "@/modules/catalog/structured-data";
 import { Tip } from "@/components/ui/tip";
 import { formatSom } from "@/lib/format/money";
 import { BuyBox } from "@/modules/cart/components/buy-box";
@@ -29,7 +33,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${name}, ${region}`,
     description,
     alternates: { canonical: `/product/${id}` },
-    openGraph: { images: [photoUrl(photoKey)] },
+    // Свой openGraph заменяет общий целиком, поэтому имя сайта повторяется.
+    openGraph: {
+      type: "website",
+      locale: "ru_KG",
+      siteName: siteConfig.name,
+      url: `/product/${id}`,
+      images: [{ url: photoUrl(photoKey), alt: name }],
+    },
   };
 }
 
@@ -76,6 +87,7 @@ async function Product({ params }: Pick<Props, "params">) {
 
   return (
     <>
+      <StructuredData data={productData(product, siteUrl)} />
       <article className="grid gap-6 md:grid-cols-2 md:gap-14">
         <div className="relative -mx-4 aspect-square overflow-hidden bg-surface md:mx-0 md:rounded-cover">
           <Image

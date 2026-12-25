@@ -273,6 +273,24 @@
     }
   }
 
+  /*
+   * Карточка подъезжает на место, пока входит в экран. Только сдвиг: текст
+   * читается всегда, а то, что видно сразу, стоит неподвижно.
+   */
+  @supports (animation-timeline: view()) {
+    .card-rise {
+      animation: card-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+
+  @keyframes card-rise {
+    from {
+      translate: 0 1.75rem;
+    }
+  }
+
   /* Ящик категории темнеет под пальцем или курсором. */
   .crate {
     transition: filter 200ms cubic-bezier(0.32, 0.72, 0, 1);

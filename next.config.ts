@@ -30,7 +30,16 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
 ];
 
+/**
+ * Описание и канонический адрес обычно приходят в конце страницы. Перечисленные
+ * роботы получают их сразу в <head>: список Next.js плюс Googlebot, который
+ * читает канонический адрес только оттуда. Настройка заменяет список целиком.
+ */
+const headMetadataBots =
+  /Googlebot|[\w-]-Google|Google-[\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight/i;
+
 const nextConfig: NextConfig = {
+  htmlLimitedBots: headMetadataBots,
   poweredByHeader: false,
   headers: async () => [{ source: "/(.*)", headers: securityHeaders }],
   cacheComponents: true,

@@ -34,7 +34,7 @@ export function ProductCard({
   return (
     <article
       data-tour="card"
-      className="panel group relative flex flex-col transition-colors hover:border-border-strong"
+      className="card-rise panel group relative flex flex-col transition-[border-color,scale] duration-200 has-[a:active]:scale-[0.98] hover:border-border-strong"
     >
       <div className="relative aspect-square md:aspect-5/4 overflow-hidden rounded-t-[0.8125rem] bg-surface">
         <Image
@@ -44,7 +44,7 @@ export function ProductCard({
           loading={isFirstScreen ? "eager" : "lazy"}
           fetchPriority={isFirstScreen ? "high" : "auto"}
           sizes="(min-width: 1440px) 335px, (min-width: 768px) 25vw, 50vw"
-          className={`object-cover ${isAvailable ? "" : "opacity-45 grayscale"}`}
+          className={`object-cover transition-[scale] duration-500 ease-out md:group-hover:scale-105 ${isAvailable ? "" : "opacity-45 grayscale"}`}
         />
         {/* Ценник: белый вырез в углу фото, как на базарном ящике. */}
         <p className="absolute -bottom-px -left-px rounded-tr-photo bg-background pt-2 pr-3.5 pl-3 text-base md:pl-4 text-muted">

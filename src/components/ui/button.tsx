@@ -5,7 +5,7 @@ type ButtonVariant = "primary" | "accent" | "soft" | "outline" | "quiet";
 type ButtonSize = "regular" | "compact";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-control text-center font-medium transition-colors disabled:bg-surface disabled:text-muted";
+  "inline-flex items-center justify-center gap-2 rounded-control text-center font-medium transition-[color,background-color,border-color,scale] duration-150 active:scale-[0.97] disabled:scale-100 disabled:bg-surface disabled:text-muted";
 
 const variants: Record<ButtonVariant, string> = {
   primary:

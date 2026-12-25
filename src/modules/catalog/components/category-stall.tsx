@@ -50,6 +50,7 @@ export function CategoryStall({
                 alt=""
                 width={160}
                 height={160}
+                sizes="(min-width: 768px) 72px, 52px"
                 className="size-13 shrink-0 rounded-tl-photo object-cover md:size-18"
               />
             </span>

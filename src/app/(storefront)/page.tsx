@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
+import { StructuredData } from "@/components/shared/structured-data";
+import { siteConfig } from "@/config/site";
+import { siteUrl } from "@/lib/env/site-url";
 import { Suspense } from "react";
 import { buttonStyles } from "@/components/ui/button";
 import {
@@ -31,11 +34,20 @@ const BOARD_ROWS = 7;
 const SHOPS = 6;
 
 /** На телефоне остаются продукты и цены, пояснения показываем на широком экране. */
+const siteData = {
+  "@type": "WebSite",
+  name: siteConfig.name,
+  description: siteConfig.description,
+  inLanguage: "ru",
+  url: siteUrl.href,
+};
+
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   return (
     <>
+      <StructuredData data={siteData} />
       <div className="page-width grid gap-2.5 pt-2.5 md:gap-4 md:pt-4 lg:grid-cols-[7fr_5fr]">
         <Welcome />
         <div className="grid max-lg:hidden">
